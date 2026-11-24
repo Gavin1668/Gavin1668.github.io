@@ -83,14 +83,21 @@ params:
       default: CC BY-NC-SA 4.0
 
   comments:
-    enabled: false
-
-  giscus:
-    enabled: false
-    repo: Gavin1668/Gavin1668.github.io
-    repoID: ""
-    category: Announcements
-    categoryID: ""
+    enabled: true
+    provider: giscus
+    giscus:
+      repo: Gavin1668/Gavin1668.github.io
+      repoID: R_kgDOHvNcXA
+      category: Announcements
+      categoryID: DIC_kwDOHvNcXM4DDuFp
+      mapping: pathname
+      strict: 0
+      reactionsEnabled: 1
+      emitMetadata: 0
+      inputPosition: top
+      lightTheme: light
+      darkTheme: dark_dimmed
+      lang: zh-CN
 
   twikoo:
     enabled: false

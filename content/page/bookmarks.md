@@ -8,7 +8,10 @@ date: 2026-11-06
 draft: false
 menu:
   main:
-    weight: 10
+    identifier: bookmarks
+    weight: 7
+    params:
+      icon: bookmarks
 blogs:
   - name: 陈少文
     desc: 个人博客，技术与日常随想。

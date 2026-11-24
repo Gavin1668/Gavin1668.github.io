@@ -16,3 +16,8 @@
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Droid Sans Fallback", sans-serif;
 }
 </style>
+
+{{/* 日报归档：不索引 */}}
+{{ if or (eq .Type "daily") (eq .Params.robots "noindex") }}
+<meta name="robots" content="noindex, nofollow">
+{{ end }}
