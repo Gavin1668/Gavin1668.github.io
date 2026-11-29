@@ -1,0 +1,368 @@
+{
+ "date": "2026-11-29",
+ "generatedAt": "2026-11-29T11:36:15+08:00",
+ "week": "星期日",
+ "boards": [
+  {
+   "key": "itzhijia",
+   "name": "IT之家",
+   "en": "ITHOME",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#7a96ff,#3d5bff)",
+   "items": [
+    {
+     "title": "华为星芒刘赫回应 OSTA O1 Pro 首销 3 天激活量约 4700 台：呵呵，不予置评",
+     "url": "https://www.ithome.com/1/034/026.htm",
+     "extra": ""
+    },
+    {
+     "title": "《黑神话：悟空》制作人冯骥发 8000 字长文谈“后 AI 时代”：如果有一天没有任何工作需要人了，人该怎么办",
+     "url": "https://www.ithome.com/1/033/927.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称苹果 iPhone Duo 销量突破 40 万台，国行定价 15,999 元起",
+     "url": "https://www.ithome.com/1/033/979.htm",
+     "extra": ""
+    },
+    {
+     "title": "网友反馈 OSTA O1 Pro 华为商城断货，星芒刘赫回应“在补货了，这两天整的鸡飞狗跳”",
+     "url": "https://www.ithome.com/1/033/976.htm",
+     "extra": ""
+    },
+    {
+     "title": "实测电视开机仍有广告引热议：小米客服称可向其申请关闭，消息称海信商场展示机已无广告",
+     "url": "https://www.ithome.com/1/034/011.htm",
+     "extra": ""
+    },
+    {
+     "title": "雷军回应初代小米用户催更 18 标准版：非常感动，仿佛回到了 15 年前小米手机刚刚发布",
+     "url": "https://www.ithome.com/1/034/017.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称华为 Mate 90 系列手机实时激活销量已破 100 万",
+     "url": "https://www.ithome.com/1/033/849.htm",
+     "extra": ""
+    },
+    {
+     "title": "小米 18 标准版开放预约，预计下周官宣预热",
+     "url": "https://www.ithome.com/1/033/834.htm",
+     "extra": ""
+    },
+    {
+     "title": "韩国女主播直播突遇意外，手中苹果 iPhone Duo 刚展开就当场爆屏",
+     "url": "https://www.ithome.com/1/034/040.htm",
+     "extra": ""
+    },
+    {
+     "title": "华为 HarmonyOS 7 系统 AI 快捷栏逐步放量，8GB 内存手机折叠屏平板均在支持范围内",
+     "url": "https://www.ithome.com/1/033/890.htm",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-29"
+  },
+  {
+   "key": "juejin",
+   "name": "掘金",
+   "en": "JUEJIN",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#12b58f,#0a8f70)",
+   "items": [
+    {
+     "title": "华为园区，为啥碰到的高颜值妹子总是外包牌，华为工牌的基本都是资深大姐...",
+     "url": "https://juejin.cn/post/7712008429045317666",
+     "extra": ""
+    },
+    {
+     "title": "你们公司有 35 岁以上的前端吗",
+     "url": "https://juejin.cn/post/7706534471420461098",
+     "extra": ""
+    },
+    {
+     "title": "排名算法一变，国产模型全部滑铁卢了！",
+     "url": "https://juejin.cn/post/7701637989948784659",
+     "extra": ""
+    },
+    {
+     "title": "AI会让程序员失业吗200年前的手工织工已经给出了答案",
+     "url": "https://juejin.cn/post/7685276242113019938",
+     "extra": ""
+    },
+    {
+     "title": "2028编程圈很火的10个Skills",
+     "url": "https://juejin.cn/post/7695999629460029466",
+     "extra": ""
+    },
+    {
+     "title": "手机到底有没有偷听我们我抓包了 72 小时，抓到了真凶",
+     "url": "https://juejin.cn/post/7698382188488048649",
+     "extra": ""
+    },
+    {
+     "title": "WorkBuddy 最值得落地的 10 个技能，效率直接翻倍",
+     "url": "https://juejin.cn/post/7686407614478893108",
+     "extra": ""
+    },
+    {
+     "title": "别再裸用 Claude Code 了！32 个亲测Skills + 8 个 MCP，开发效率直接拉满！",
+     "url": "https://juejin.cn/post/7620060655607857178",
+     "extra": ""
+    },
+    {
+     "title": "Three.js 医院三维大屏实战：Codex + Blender MCP + React 从建模到交互全流程",
+     "url": "https://juejin.cn/post/7700887980140429322",
+     "extra": ""
+    },
+    {
+     "title": "年终总结，这可能是程序员最后一个冬天了",
+     "url": "https://juejin.cn/post/7712359514976731177",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-29"
+  },
+  {
+   "key": "weibo",
+   "name": "微博热搜",
+   "en": "WEIBO",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff8a5c,#e0563f)",
+   "items": [
+    {
+     "title": "国考",
+     "url": "https://s.weibo.com/weibo?q=%23国考%23",
+     "extra": "287.8万"
+    },
+    {
+     "title": "iPhoneDuo直播中爆屏",
+     "url": "https://s.weibo.com/weibo?q=%23iPhoneDuo直播中爆屏%23",
+     "extra": "186.3万"
+    },
+    {
+     "title": "来自天宫的礼物即将抵达地球",
+     "url": "https://s.weibo.com/weibo?q=%23来自天宫的礼物即将抵达地球%23",
+     "extra": "81.4万"
+    },
+    {
+     "title": "霍启山娜然宣布恋情",
+     "url": "https://s.weibo.com/weibo?q=%23霍启山娜然宣布恋情%23",
+     "extra": "78.7万"
+    },
+    {
+     "title": "爷爷从来没有把刘星当成后孙",
+     "url": "https://s.weibo.com/weibo?q=%23爷爷从来没有把刘星当成后孙%23",
+     "extra": "69.1万"
+    },
+    {
+     "title": "避风塘 炸味精",
+     "url": "https://s.weibo.com/weibo?q=%23避风塘 炸味精%23",
+     "extra": "52.9万"
+    },
+    {
+     "title": "A股明起实施重要调整",
+     "url": "https://s.weibo.com/weibo?q=%23A股明起实施重要调整%23",
+     "extra": "49.6万"
+    },
+    {
+     "title": "洛杉矶发生地震",
+     "url": "https://s.weibo.com/weibo?q=%23洛杉矶发生地震%23",
+     "extra": "35.6万"
+    },
+    {
+     "title": "青稚打完比赛回来家变天了",
+     "url": "https://s.weibo.com/weibo?q=%23青稚打完比赛回来家变天了%23",
+     "extra": "35.0万"
+    },
+    {
+     "title": "后会友期剪辑删减争议",
+     "url": "https://s.weibo.com/weibo?q=%23后会友期剪辑删减争议%23",
+     "extra": "28.8万"
+    }
+   ],
+   "fetched": "2026-11-29"
+  },
+  {
+   "key": "zhihu",
+   "name": "知乎热榜",
+   "en": "ZHIHU",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#5c9dff,#2f6bff)",
+   "items": [
+    {
+     "title": "如何评价湖南初二少年刺伤霸凌者被羁押 336 天，最终获无罪并获国家赔偿检察院进村贴公告恢复名誉",
+     "url": "https://www.zhihu.com/question/2109260610127009780",
+     "extra": "1520 万"
+    },
+    {
+     "title": "成都 34 米人行横道绿灯仅 12 秒，4 级残疾男子加速通过被撞亡，法院判双方同责依据是什么",
+     "url": "https://www.zhihu.com/question/2108257345096659165",
+     "extra": "395 万"
+    },
+    {
+     "title": "广电要求电视不得插开机广告，小米海信海尔等电视仍有开机广告，小米回应可协助关闭，为何新规难以严格落实",
+     "url": "https://www.zhihu.com/question/2110093786025911195",
+     "extra": "339 万"
+    },
+    {
+     "title": "江苏人民医院一台人形仿真机器人被指吓人，网友称引发恐怖谷效应，你怎么看机器人有必要这么仿真吗",
+     "url": "https://www.zhihu.com/question/2109645395240431801",
+     "extra": "243 万"
+    },
+    {
+     "title": "Kimi 高级研发工程师唐飞虎宣称将离职，如何看待他的个人选择",
+     "url": "https://www.zhihu.com/question/2110068220581212652",
+     "extra": "196 万"
+    },
+    {
+     "title": "肯德基为什么总想下架吮指原味鸡",
+     "url": "https://www.zhihu.com/question/40153529",
+     "extra": "193 万"
+    },
+    {
+     "title": "胡兵称 50 岁后身高从 1 米 89 长到 1 米 92，为啥到了 50 岁还能长高其他人也能做到吗",
+     "url": "https://www.zhihu.com/question/2109975774170014529",
+     "extra": "191 万"
+    },
+    {
+     "title": "销冠遭情绪疗愈师洗脑，听信丈夫被恶灵附身离婚，花 1400 万元买水晶，这种洗脑为何让人深信不疑",
+     "url": "https://www.zhihu.com/question/2109650280723780503",
+     "extra": "190 万"
+    },
+    {
+     "title": "歼 -35A真机降落珠海进驻航展现场，亲眼见到歼 -35A是一种怎样的感受",
+     "url": "https://www.zhihu.com/question/2109971136511473499",
+     "extra": "188 万"
+    },
+    {
+     "title": "为什么中国人没有使用牙线的习惯",
+     "url": "https://www.zhihu.com/question/23932999",
+     "extra": "169 万"
+    }
+   ],
+   "fetched": "2026-11-29"
+  },
+  {
+   "key": "bilibili",
+   "name": "B站",
+   "en": "BILIBILI",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff9ec2,#e0568f)",
+   "items": [
+    {
+     "title": "《下一个是谁》第七季（6）",
+     "url": "https://www.bilibili.com/BV15Q1WzRENh",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "刷新新地点再三声明！选择中文和日文，无任何不良引导！！",
+     "url": "https://www.bilibili.com/BV13T1JzuEeJ",
+     "extra": "日常"
+    },
+    {
+     "title": "长得帅就要被网爆么?",
+     "url": "https://www.bilibili.com/BV11AyUz6E6h",
+     "extra": "搞笑"
+    },
+    {
+     "title": "吴 众",
+     "url": "https://www.bilibili.com/BV1xvykzsEPv",
+     "extra": "喵星人"
+    },
+    {
+     "title": "《绝区零》挽昼动画短片 | 最后的旅途",
+     "url": "https://www.bilibili.com/BV1or1HzXEi1",
+     "extra": "手机游戏"
+    },
+    {
+     "title": "“MJ宇宙之最正能量的一集”",
+     "url": "https://www.bilibili.com/BV1euy6zeEDx",
+     "extra": "影视综合"
+    },
+    {
+     "title": "在B站就能玩到的搜打撤游戏，点击即玩！B站AI创造公开赛",
+     "url": "https://www.bilibili.com/BV1CV1szzEWt",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "大肥鱼你真的是串麻了",
+     "url": "https://www.bilibili.com/BV17dy2z4E5f",
+     "extra": "综合"
+    },
+    {
+     "title": "东北话魔仙",
+     "url": "https://www.bilibili.com/BV1om1Wz4E7C",
+     "extra": "影视剪辑"
+    },
+    {
+     "title": "吓哭了！华山长空栈道是人爬的和有山挑战天下第一奇险",
+     "url": "https://www.bilibili.com/BV1dj1EzVE4L",
+     "extra": "出行"
+    }
+   ],
+   "fetched": "2026-11-29"
+  },
+  {
+   "key": "douban",
+   "name": "豆瓣热话",
+   "en": "DOUBAN",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#3ecfae,#12b58f)",
+   "items": [
+    {
+     "title": "影视作品中让人印象深刻的女扮男装角色",
+     "url": "https://www.douban.com/gallery/topic/3667899/",
+     "extra": "1437"
+    },
+    {
+     "title": "人生就是用来感受的",
+     "url": "https://www.douban.com/gallery/topic/3667898/",
+     "extra": ""
+    },
+    {
+     "title": "我的冬日蓄力计划",
+     "url": "https://www.douban.com/gallery/topic/3667897/",
+     "extra": "1.9万"
+    },
+    {
+     "title": "原来那些难熬的时刻，都在帮我重塑自己",
+     "url": "https://www.douban.com/gallery/topic/3667896/",
+     "extra": "7397"
+    },
+    {
+     "title": "让人眼前一亮的说话方式",
+     "url": "https://www.douban.com/gallery/topic/3667895/",
+     "extra": ""
+    },
+    {
+     "title": "要用自己喜欢的方式过完一生",
+     "url": "https://www.douban.com/gallery/topic/3667894/",
+     "extra": "509"
+    },
+    {
+     "title": "秋冬编织Bingo挑战",
+     "url": "https://www.douban.com/gallery/topic/3667893/",
+     "extra": "3376"
+    },
+    {
+     "title": "原来钱要花在这种地方",
+     "url": "https://www.douban.com/gallery/topic/3667892/",
+     "extra": "8506"
+    },
+    {
+     "title": "我的古建筑散步地图",
+     "url": "https://www.douban.com/gallery/topic/3667891/",
+     "extra": "252"
+    },
+    {
+     "title": "一个人散发顶级魅力的时刻",
+     "url": "https://www.douban.com/gallery/topic/3667889/",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-25"
+  }
+ ],
+ "errors": []
+}
