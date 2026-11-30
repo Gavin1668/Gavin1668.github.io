@@ -1,0 +1,368 @@
+{
+ "date": "2026-11-30",
+ "generatedAt": "2026-11-30T12:03:21+08:00",
+ "week": "星期一",
+ "boards": [
+  {
+   "key": "itzhijia",
+   "name": "IT之家",
+   "en": "ITHOME",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#7a96ff,#3d5bff)",
+   "items": [
+    {
+     "title": "张朝阳：“有点庆幸”搜狐没做大模型，这个钱是烧不完的",
+     "url": "https://www.ithome.com/1/034/083.htm",
+     "extra": ""
+    },
+    {
+     "title": "曝华为 Pura X Max 阔折叠手机销量突破 125 万台，标准版领先典藏版近 10 万台",
+     "url": "https://www.ithome.com/1/034/147.htm",
+     "extra": ""
+    },
+    {
+     "title": "爱玛科技官宣加入华为“鸿图计划”，启动开源鸿蒙在产品端的规模化搭载计划",
+     "url": "https://www.ithome.com/1/034/076.htm",
+     "extra": ""
+    },
+    {
+     "title": "Telegram CEO 杜罗夫敦促苹果用户尽快更新 iOS 系统，称网络攻击风险正在扩大",
+     "url": "https://www.ithome.com/1/034/153.htm",
+     "extra": ""
+    },
+    {
+     "title": "12 月新机曝光：含 vivo S70 系列小米 18华为 nova 17 系列荣耀 X90 Pro Max 等",
+     "url": "https://www.ithome.com/1/034/230.htm",
+     "extra": ""
+    },
+    {
+     "title": "重返中国市场！《愤怒的小鸟：经典归来》上架苹果 App Store，预计 12 月 30 日推出",
+     "url": "https://www.ithome.com/1/034/070.htm",
+     "extra": ""
+    },
+    {
+     "title": "吉利星越 L PLUS 官宣 12 月 6 日上市，预售 15.77 万元起",
+     "url": "https://www.ithome.com/1/034/194.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称小米 REDMI Turbo 6 Max 搭载 7 英寸 2K 屏天玑 9 系处理器",
+     "url": "https://www.ithome.com/1/034/210.htm",
+     "extra": ""
+    },
+    {
+     "title": "开发者将《CS 1.6》游戏移植到 AutoCAD，支持 Dust 2机器人对战",
+     "url": "https://www.ithome.com/1/034/205.htm",
+     "extra": ""
+    },
+    {
+     "title": "零跑 D19 整装集结，官宣将执行神舟二十三返回搜救保障任务",
+     "url": "https://www.ithome.com/1/034/074.htm",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-30"
+  },
+  {
+   "key": "juejin",
+   "name": "掘金",
+   "en": "JUEJIN",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#12b58f,#0a8f70)",
+   "items": [
+    {
+     "title": "华为园区，为啥碰到的高颜值妹子总是外包牌，华为工牌的基本都是资深大姐...",
+     "url": "https://juejin.cn/post/7712008429045317666",
+     "extra": ""
+    },
+    {
+     "title": "你们公司有 35 岁以上的前端吗",
+     "url": "https://juejin.cn/post/7706534471420461098",
+     "extra": ""
+    },
+    {
+     "title": "年终总结，这可能是程序员最后一个冬天了",
+     "url": "https://juejin.cn/post/7712359514976731177",
+     "extra": ""
+    },
+    {
+     "title": "AI会让程序员失业吗200年前的手工织工已经给出了答案",
+     "url": "https://juejin.cn/post/7685276242113019938",
+     "extra": ""
+    },
+    {
+     "title": "排名算法一变，国产模型全部滑铁卢了！",
+     "url": "https://juejin.cn/post/7701637989948784659",
+     "extra": ""
+    },
+    {
+     "title": "手机到底有没有偷听我们我抓包了 72 小时，抓到了真凶",
+     "url": "https://juejin.cn/post/7698382188488048649",
+     "extra": ""
+    },
+    {
+     "title": "阿里一面，我霸气反问：你说你们在做Agent项目，说说langchainmuti-agenta2a这些你们都是怎么做的面试官一直在擦汗。。",
+     "url": "https://juejin.cn/post/7657453685375369267",
+     "extra": ""
+    },
+    {
+     "title": "2028编程圈很火的10个Skills",
+     "url": "https://juejin.cn/post/7695999629460029466",
+     "extra": ""
+    },
+    {
+     "title": "Spring AI Alibaba已停更了，Java还有希望吗",
+     "url": "https://juejin.cn/post/7693821701955567670",
+     "extra": ""
+    },
+    {
+     "title": "永别了，程序员！(转）",
+     "url": "https://juejin.cn/post/7705987138957328427",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-26"
+  },
+  {
+   "key": "weibo",
+   "name": "微博热搜",
+   "en": "WEIBO",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff8a5c,#e0563f)",
+   "items": [
+    {
+     "title": "今年是暖冬前冬冷后冬暖",
+     "url": "https://s.weibo.com/weibo?q=%23今年是暖冬前冬冷后冬暖%23",
+     "extra": "108.1万"
+    },
+    {
+     "title": "巴基斯坦航天员出舱了",
+     "url": "https://s.weibo.com/weibo?q=%23巴基斯坦航天员出舱了%23",
+     "extra": "78.5万"
+    },
+    {
+     "title": "神舟二十三号返回全记录",
+     "url": "https://s.weibo.com/weibo?q=%23神舟二十三号返回全记录%23",
+     "extra": "62.0万"
+    },
+    {
+     "title": "微博篮球之夜全阵容官宣",
+     "url": "https://s.weibo.com/weibo?q=%23微博篮球之夜全阵容官宣%23",
+     "extra": "60.5万"
+    },
+    {
+     "title": "伊能静 我谁也不站",
+     "url": "https://s.weibo.com/weibo?q=%23伊能静 我谁也不站%23",
+     "extra": "58.7万"
+    },
+    {
+     "title": "金正恩将访华",
+     "url": "https://s.weibo.com/weibo?q=%23金正恩将访华%23",
+     "extra": "40.6万"
+    },
+    {
+     "title": "白小纯 青稚",
+     "url": "https://s.weibo.com/weibo?q=%23白小纯 青稚%23",
+     "extra": "40.0万"
+    },
+    {
+     "title": "中国单次在轨时间最长女航天员",
+     "url": "https://s.weibo.com/weibo?q=%23中国单次在轨时间最长女航天员%23",
+     "extra": "31.9万"
+    },
+    {
+     "title": "马斯克怒不可遏",
+     "url": "https://s.weibo.com/weibo?q=%23马斯克怒不可遏%23",
+     "extra": "28.8万"
+    },
+    {
+     "title": "神23回地球3名宇航员首餐吃什么",
+     "url": "https://s.weibo.com/weibo?q=%23神23回地球3名宇航员首餐吃什么%23",
+     "extra": "23.8万"
+    }
+   ],
+   "fetched": "2026-11-30"
+  },
+  {
+   "key": "zhihu",
+   "name": "知乎热榜",
+   "en": "ZHIHU",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#5c9dff,#2f6bff)",
+   "items": [
+    {
+     "title": "34 米人行横道绿灯仅 12 秒致残疾人过街身亡，暴露了背后哪些问题如何确定更合理的行人通行时间",
+     "url": "https://www.zhihu.com/question/2110294327440011837",
+     "extra": "931 万"
+    },
+    {
+     "title": "男篮世预赛，中国男篮 vs 黎巴嫩男篮，争夺出线权关键一战，如何评价本场比赛",
+     "url": "https://www.zhihu.com/question/2110493581592848260",
+     "extra": "691 万"
+    },
+    {
+     "title": "阿斯麦 CEO 提出对华出售老一代设备保代差延缓中国自研，这一逻辑站得住脚吗",
+     "url": "https://www.zhihu.com/question/2110045059974426625",
+     "extra": "382 万"
+    },
+    {
+     "title": "怎么看搜狐张朝阳再表示有点庆幸搜狐没做大模型，这个钱是烧不完的对搜狐而言不入局大模型是好选择吗",
+     "url": "https://www.zhihu.com/question/2110361214081618275",
+     "extra": "376 万"
+    },
+    {
+     "title": "神舟二十三号载人飞船返回舱成功着陆，航天员张志远黎家盈阿里顺利出舱，本次返回任务哪些信息值得关注",
+     "url": "https://www.zhihu.com/question/2109991650999248515",
+     "extra": "245 万"
+    },
+    {
+     "title": "如何看待蔚来李斌称速成车标签是对中国智能电动汽车产业这么多年创新的污名化这一争议的本质是什么",
+     "url": "https://www.zhihu.com/question/2109699944902926920",
+     "extra": "188 万"
+    },
+    {
+     "title": "怎么看谷歌 Play  将在 2027 年 3 月起向全球公布开发者的住址和电话",
+     "url": "https://www.zhihu.com/question/2109616246459311330",
+     "extra": "152 万"
+    },
+    {
+     "title": "Claude 被曝投毒 AI 科研，官方否认其系蓄意破坏，马斯克质疑其底层训练机制，到底是怎么回事",
+     "url": "https://www.zhihu.com/question/2110372958103512826",
+     "extra": "147 万"
+    },
+    {
+     "title": "如何评价刚播出的俄剧《斯大林》",
+     "url": "https://www.zhihu.com/question/2109645263338054421",
+     "extra": "140 万"
+    },
+    {
+     "title": "中国男篮不敌黎巴嫩，官方向球迷致歉，称将针对性解决问题，目前男篮最大的问题是什么",
+     "url": "https://www.zhihu.com/question/2110644662109037094",
+     "extra": "133 万"
+    }
+   ],
+   "fetched": "2026-11-30"
+  },
+  {
+   "key": "bilibili",
+   "name": "B站",
+   "en": "BILIBILI",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff9ec2,#e0568f)",
+   "items": [
+    {
+     "title": "《下一个是谁》第七季（6）",
+     "url": "https://www.bilibili.com/BV15Q1WzRENh",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "刷新新地点再三声明！选择中文和日文，无任何不良引导！！",
+     "url": "https://www.bilibili.com/BV13T1JzuEeJ",
+     "extra": "日常"
+    },
+    {
+     "title": "“有些缘分命中注定”",
+     "url": "https://www.bilibili.com/BV1KW1HzKENK",
+     "extra": "音乐综合"
+    },
+    {
+     "title": "《绝区零》挽昼EP | Triple Threat",
+     "url": "https://www.bilibili.com/BV1dQ1AzPE8k",
+     "extra": "手机游戏"
+    },
+    {
+     "title": "deepseek翻唱《One Last Kiss》感谢大肥鱼来到我的世界AI MV大赛",
+     "url": "https://www.bilibili.com/BV1iR1TzmEis",
+     "extra": "MAD·AMV"
+    },
+    {
+     "title": "在B站就能玩到的搜打撤游戏，点击即玩！B站AI创造公开赛",
+     "url": "https://www.bilibili.com/BV1CV1szzEWt",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "7秒半的视频做1年陶阿狗君的幕后有多离谱",
+     "url": "https://www.bilibili.com/BV1Ci1Az5EsP",
+     "extra": "数码"
+    },
+    {
+     "title": "东北话魔仙",
+     "url": "https://www.bilibili.com/BV1om1Wz4E7C",
+     "extra": "影视剪辑"
+    },
+    {
+     "title": "《爱的缄默法则》首曝PV丨归来",
+     "url": "https://www.bilibili.com/BV1qQykzCEwK",
+     "extra": "资讯"
+    },
+    {
+     "title": "长得帅就要被网爆么?",
+     "url": "https://www.bilibili.com/BV11AyUz6E6h",
+     "extra": "搞笑"
+    }
+   ],
+   "fetched": "2026-11-30"
+  },
+  {
+   "key": "douban",
+   "name": "豆瓣热话",
+   "en": "DOUBAN",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#3ecfae,#12b58f)",
+   "items": [
+    {
+     "title": "影视作品中让人印象深刻的女扮男装角色",
+     "url": "https://www.douban.com/gallery/topic/3667899/",
+     "extra": "1654"
+    },
+    {
+     "title": "人生就是用来感受的",
+     "url": "https://www.douban.com/gallery/topic/3667898/",
+     "extra": ""
+    },
+    {
+     "title": "我的冬日蓄力计划",
+     "url": "https://www.douban.com/gallery/topic/3667897/",
+     "extra": "2.3万"
+    },
+    {
+     "title": "原来那些难熬的时刻，都在帮我重塑自己",
+     "url": "https://www.douban.com/gallery/topic/3667896/",
+     "extra": "9606"
+    },
+    {
+     "title": "让人眼前一亮的说话方式",
+     "url": "https://www.douban.com/gallery/topic/3667895/",
+     "extra": ""
+    },
+    {
+     "title": "要用自己喜欢的方式过完一生",
+     "url": "https://www.douban.com/gallery/topic/3667894/",
+     "extra": "529"
+    },
+    {
+     "title": "秋冬编织Bingo挑战",
+     "url": "https://www.douban.com/gallery/topic/3667893/",
+     "extra": "3381"
+    },
+    {
+     "title": "原来钱要花在这种地方",
+     "url": "https://www.douban.com/gallery/topic/3667892/",
+     "extra": "9501"
+    },
+    {
+     "title": "我的古建筑散步地图",
+     "url": "https://www.douban.com/gallery/topic/3667891/",
+     "extra": "261"
+    },
+    {
+     "title": "一个人散发顶级魅力的时刻",
+     "url": "https://www.douban.com/gallery/topic/3667889/",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-25"
+  }
+ ],
+ "errors": []
+}
