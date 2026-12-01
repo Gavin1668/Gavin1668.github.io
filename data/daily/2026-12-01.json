@@ -1,0 +1,368 @@
+{
+ "date": "2026-12-01",
+ "generatedAt": "2026-12-01T19:38:13+08:00",
+ "week": "星期二",
+ "boards": [
+  {
+   "key": "itzhijia",
+   "name": "IT之家",
+   "en": "ITHOME",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#7a96ff,#3d5bff)",
+   "items": [
+    {
+     "title": "“HUAWEI”回归！麦芒 50 新机海报曝光，搭载麒麟 8020 芯片 + HarmonyOS 系统",
+     "url": "https://www.ithome.com/1/034/633.htm",
+     "extra": ""
+    },
+    {
+     "title": "网红“梭哈哥”被刑拘：曾售 68 万元课程，警方称正在侦办",
+     "url": "https://www.ithome.com/1/034/653.htm",
+     "extra": ""
+    },
+    {
+     "title": "韩国“满分状元”作弊全过程曝光：微型摄像头拍题生成式 AI 解题，衣服上还有微型显示屏看答案",
+     "url": "https://www.ithome.com/1/034/385.htm",
+     "extra": ""
+    },
+    {
+     "title": "鸿蒙一亿感恩有礼活动被不法分子盯上，博主曝光“积分兑华为手机手表”骗局",
+     "url": "https://www.ithome.com/1/034/365.htm",
+     "extra": ""
+    },
+    {
+     "title": "网易 UU 远程悄悄更新免费版权益，新增支持不限分辨率防窥模式功能",
+     "url": "https://www.ithome.com/1/034/361.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称高通下一代旗舰芯片 SM8A75 内存规格倒退：不再支持 LPDDR6",
+     "url": "https://www.ithome.com/1/034/360.htm",
+     "extra": ""
+    },
+    {
+     "title": "苹果推出 5 款（RED）特别版新品：含 AirPods Max 2Apple Watch Series 12 等",
+     "url": "https://www.ithome.com/1/034/715.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称小米要自己建 5C 充电桩，工厂实物图同步曝光",
+     "url": "https://www.ithome.com/1/034/403.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称华为 Pura X View 阔直板手机出货量突破 150 万台",
+     "url": "https://www.ithome.com/1/034/431.htm",
+     "extra": ""
+    },
+    {
+     "title": "仅比 7 代闲鱼二手贵千元：苹果 iPad mini 8 教育国补换新 3 重优惠后 3999 元起",
+     "url": "https://www.ithome.com/1/034/410.htm",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-01"
+  },
+  {
+   "key": "juejin",
+   "name": "掘金",
+   "en": "JUEJIN",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#12b58f,#0a8f70)",
+   "items": [
+    {
+     "title": "华为园区，为啥碰到的高颜值妹子总是外包牌，华为工牌的基本都是资深大姐...",
+     "url": "https://juejin.cn/post/7712008429045317666",
+     "extra": ""
+    },
+    {
+     "title": "你们公司有 35 岁以上的前端吗",
+     "url": "https://juejin.cn/post/7706534471420461098",
+     "extra": ""
+    },
+    {
+     "title": "AI会让程序员失业吗200年前的手工织工已经给出了答案",
+     "url": "https://juejin.cn/post/7685276242113019938",
+     "extra": ""
+    },
+    {
+     "title": "年终总结，这可能是程序员最后一个冬天了",
+     "url": "https://juejin.cn/post/7712359514976731177",
+     "extra": ""
+    },
+    {
+     "title": "手机到底有没有偷听我们我抓包了 72 小时，抓到了真凶",
+     "url": "https://juejin.cn/post/7698382188488048649",
+     "extra": ""
+    },
+    {
+     "title": "永别了，程序员！(转）",
+     "url": "https://juejin.cn/post/7705987138957328427",
+     "extra": ""
+    },
+    {
+     "title": "WorkBuddy 最值得落地的 10 个技能，效率直接翻倍",
+     "url": "https://juejin.cn/post/7686407614478893108",
+     "extra": ""
+    },
+    {
+     "title": "AI帮我生成了一个炫酷的3D大屏，上线3天就卡崩了",
+     "url": "https://juejin.cn/post/7708639137272102966",
+     "extra": ""
+    },
+    {
+     "title": "Qwen4 被嘲笑了！国模被啥锁死了",
+     "url": "https://juejin.cn/post/7706826190912880680",
+     "extra": ""
+    },
+    {
+     "title": "官方点名，DeepSeek Harness 的 4 个神级插件。",
+     "url": "https://juejin.cn/post/7707231949409026058",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-11-30"
+  },
+  {
+   "key": "weibo",
+   "name": "微博热搜",
+   "en": "WEIBO",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff8a5c,#e0563f)",
+   "items": [
+    {
+     "title": "孩子没生殖器涉事医院已成被执行人",
+     "url": "https://s.weibo.com/weibo?q=%23孩子没生殖器涉事医院已成被执行人%23",
+     "extra": "141.2万"
+    },
+    {
+     "title": "小米汽车",
+     "url": "https://s.weibo.com/weibo?q=%23小米汽车%23",
+     "extra": "105.1万"
+    },
+    {
+     "title": "第21届非遗大会开幕",
+     "url": "https://s.weibo.com/weibo?q=%23第21届非遗大会开幕%23",
+     "extra": "73.5万"
+    },
+    {
+     "title": "大拇哥的要强宣言",
+     "url": "https://s.weibo.com/weibo?q=%23大拇哥的要强宣言%23",
+     "extra": "73.1万"
+    },
+    {
+     "title": "星光大赏 阵容",
+     "url": "https://s.weibo.com/weibo?q=%23星光大赏 阵容%23",
+     "extra": "69.5万"
+    },
+    {
+     "title": "2026尖叫之夜阵容持续官宣",
+     "url": "https://s.weibo.com/weibo?q=%232026尖叫之夜阵容持续官宣%23",
+     "extra": "58.3万"
+    },
+    {
+     "title": "迪卡侬回应男女同款不同价",
+     "url": "https://s.weibo.com/weibo?q=%23迪卡侬回应男女同款不同价%23",
+     "extra": "49.5万"
+    },
+    {
+     "title": "朝阳群众追真相共破AI谣言",
+     "url": "https://s.weibo.com/weibo?q=%23朝阳群众追真相共破AI谣言%23",
+     "extra": "49.4万"
+    },
+    {
+     "title": "云初令定档",
+     "url": "https://s.weibo.com/weibo?q=%23云初令定档%23",
+     "extra": "49.0万"
+    },
+    {
+     "title": "曝追觅业务停摆近两月",
+     "url": "https://s.weibo.com/weibo?q=%23曝追觅业务停摆近两月%23",
+     "extra": "48.3万"
+    }
+   ],
+   "fetched": "2026-12-01"
+  },
+  {
+   "key": "zhihu",
+   "name": "知乎热榜",
+   "en": "ZHIHU",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#5c9dff,#2f6bff)",
+   "items": [
+    {
+     "title": "游客捡到 14 万元戒指，失主以隔夜归还为由拒付约定的 5000 尾款，双方终和解，事件争议点在哪如何解读",
+     "url": "https://www.zhihu.com/question/2110795007732839694",
+     "extra": "416 万"
+    },
+    {
+     "title": "长春女子救命药被跑腿放电梯遭人偷走，药物失活后导致其发病，涉事者将面临怎样的法律责任",
+     "url": "https://www.zhihu.com/question/2110797548243744682",
+     "extra": "302 万"
+    },
+    {
+     "title": "朝鲜劳动党总书记国务委员长金正恩乘坐专列离开平壤，启程访问中国，哪些信息值得关注",
+     "url": "https://www.zhihu.com/question/2110676979896809184",
+     "extra": "247 万"
+    },
+    {
+     "title": "巴基斯坦航天员在天宫为何只待 5 天他的任务定位是什么",
+     "url": "https://www.zhihu.com/question/2110771405088192495",
+     "extra": "192 万"
+    },
+    {
+     "title": "几乎所有人都知道健身锻炼对身体好，为什么大多数人都坚持不下去呢",
+     "url": "https://www.zhihu.com/question/2088672422119609177",
+     "extra": "179 万"
+    },
+    {
+     "title": "曝奈雪创始人夫妇因离岸信托个税新规，面临 22 亿元潜在补税且资产已无法覆盖，公司否认，具体是咋回事",
+     "url": "https://www.zhihu.com/question/2110776703450444456",
+     "extra": "172 万"
+    },
+    {
+     "title": "曝 Diable 加入 BLG，是真的吗你看好他和 BLG 的化学反应吗",
+     "url": "https://www.zhihu.com/question/2110843469099016785",
+     "extra": "155 万"
+    },
+    {
+     "title": "有人说要好好珍惜现在的短剧，它可能会和以前的长剧网络小说一样，慢慢变得平庸无趣，对此你怎么看",
+     "url": "https://www.zhihu.com/question/2105557564243104735",
+     "extra": "146 万"
+    },
+    {
+     "title": "麻雀为什么不吃人喂的食物这明明不利于繁衍呀?",
+     "url": "https://www.zhihu.com/question/2024918942280336202",
+     "extra": "142 万"
+    },
+    {
+     "title": "如何看待刘炽平称腾讯 ai 没有达到预期会降低开支，姚顺雨等 ai 程序员会被裁员  降薪吗",
+     "url": "https://www.zhihu.com/question/2107405929532736941",
+     "extra": "140 万"
+    }
+   ],
+   "fetched": "2026-12-01"
+  },
+  {
+   "key": "bilibili",
+   "name": "B站",
+   "en": "BILIBILI",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff9ec2,#e0568f)",
+   "items": [
+    {
+     "title": "《绝区零》挽昼EP | Triple Threat",
+     "url": "https://www.bilibili.com/BV1dQ1AzPE8k",
+     "extra": "手机游戏"
+    },
+    {
+     "title": "“有些缘分命中注定”",
+     "url": "https://www.bilibili.com/BV1KW1HzKENK",
+     "extra": "音乐综合"
+    },
+    {
+     "title": "刷新新地点再三声明！选择中文和日文，无任何不良引导！！",
+     "url": "https://www.bilibili.com/BV13T1JzuEeJ",
+     "extra": "日常"
+    },
+    {
+     "title": "7秒半的视频做1年陶阿狗君的幕后有多离谱",
+     "url": "https://www.bilibili.com/BV1Ci1Az5EsP",
+     "extra": "数码"
+    },
+    {
+     "title": "《下一个是谁》第七季（6）",
+     "url": "https://www.bilibili.com/BV15Q1WzRENh",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "我不仅用了屏障，还修改了Minecraft",
+     "url": "https://www.bilibili.com/BV1wM1uzZEKe",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "在B站就能玩到的搜打撤游戏，点击即玩！B站AI创造公开赛",
+     "url": "https://www.bilibili.com/BV1CV1szzEWt",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "东北话魔仙",
+     "url": "https://www.bilibili.com/BV1om1Wz4E7C",
+     "extra": "影视剪辑"
+    },
+    {
+     "title": "vibe知识大赏：人体战争01——甲流保卫战",
+     "url": "https://www.bilibili.com/BV1yD1sz5EBq",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "《爱的缄默法则》首曝PV丨归来",
+     "url": "https://www.bilibili.com/BV1qQykzCEwK",
+     "extra": "资讯"
+    }
+   ],
+   "fetched": "2026-12-01"
+  },
+  {
+   "key": "douban",
+   "name": "豆瓣热话",
+   "en": "DOUBAN",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#3ecfae,#12b58f)",
+   "items": [
+    {
+     "title": "为什么很多人无法享受闲暇",
+     "url": "https://www.douban.com/gallery/topic/3667906/",
+     "extra": ""
+    },
+    {
+     "title": "幸福的第一性原理是内在秩序",
+     "url": "https://www.douban.com/gallery/topic/3667905/",
+     "extra": ""
+    },
+    {
+     "title": "人们对单身女性的生活依然缺乏想象力",
+     "url": "https://www.douban.com/gallery/topic/3667904/",
+     "extra": "692"
+    },
+    {
+     "title": "什么观念让你的人生突然就轻松了",
+     "url": "https://www.douban.com/gallery/topic/3667903/",
+     "extra": ""
+    },
+    {
+     "title": "影视作品中让人印象深刻的女扮男装角色",
+     "url": "https://www.douban.com/gallery/topic/3667899/",
+     "extra": "1820"
+    },
+    {
+     "title": "人生就是用来感受的",
+     "url": "https://www.douban.com/gallery/topic/3667898/",
+     "extra": ""
+    },
+    {
+     "title": "我的冬日蓄力计划",
+     "url": "https://www.douban.com/gallery/topic/3667897/",
+     "extra": "2.9万"
+    },
+    {
+     "title": "原来那些难熬的时刻，都在帮我重塑自己",
+     "url": "https://www.douban.com/gallery/topic/3667896/",
+     "extra": "1.3万"
+    },
+    {
+     "title": "让人眼前一亮的说话方式",
+     "url": "https://www.douban.com/gallery/topic/3667895/",
+     "extra": ""
+    },
+    {
+     "title": "要用自己喜欢的方式过完一生",
+     "url": "https://www.douban.com/gallery/topic/3667894/",
+     "extra": "609"
+    }
+   ],
+   "fetched": "2026-11-30"
+  }
+ ],
+ "errors": []
+}
