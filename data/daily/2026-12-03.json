@@ -1,0 +1,368 @@
+{
+ "date": "2026-12-03",
+ "generatedAt": "2026-12-03T02:05:07+08:00",
+ "week": "星期四",
+ "boards": [
+  {
+   "key": "itzhijia",
+   "name": "IT之家",
+   "en": "ITHOME",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#7a96ff,#3d5bff)",
+   "items": [
+    {
+     "title": "英伟达 CEO 黄仁勋经受近 12 小时美国闭门听证，在安保人员护送下沉默离场",
+     "url": "https://www.ithome.com/1/035/634.htm",
+     "extra": ""
+    },
+    {
+     "title": "历史性突破！联合国开发计划署宣布中国首次迈入极高人类发展水平",
+     "url": "https://www.ithome.com/1/035/456.htm",
+     "extra": ""
+    },
+    {
+     "title": "英伟达黄仁勋首次公开承认有多起婚外情",
+     "url": "https://www.ithome.com/1/035/644.htm",
+     "extra": ""
+    },
+    {
+     "title": "英伟达黄仁勋“皮衣刀客”形象生变，改穿“老干部”风格夹克",
+     "url": "https://www.ithome.com/1/035/653.htm",
+     "extra": ""
+    },
+    {
+     "title": "补齐解锁遗憾：曝某 2027 年度旗舰机评估微阔屏，支持 3D 人脸，预计归属华为 Mate 100 系列",
+     "url": "https://www.ithome.com/1/035/438.htm",
+     "extra": ""
+    },
+    {
+     "title": "破亿后的重奖：华为鸿蒙生态团队 61987 名员工获“大功连”，9356 名 OD 人员另发两月工资",
+     "url": "https://www.ithome.com/1/035/812.htm",
+     "extra": ""
+    },
+    {
+     "title": "比亚迪发文悼念巴菲特：2008 年选择投资比亚迪，给予了坚守技术创新深耕产业发展的信心与动力",
+     "url": "https://www.ithome.com/1/035/621.htm",
+     "extra": ""
+    },
+    {
+     "title": "手机今天也更新：华为 Mate 80 Pro Max 等机型确认将推 HarmonyOS 7.0.0.130 版本",
+     "url": "https://www.ithome.com/1/035/468.htm",
+     "extra": ""
+    },
+    {
+     "title": "智感旋转AI 快捷栏都来了：华为 Mate 80 系列手机开推鸿蒙 HarmonyOS 7.0.0.130 版本",
+     "url": "https://www.ithome.com/1/035/517.htm",
+     "extra": ""
+    },
+    {
+     "title": "张雪机车投资 9 亿元新工厂将开工：网友评论想去做保洁，张雪回应月薪应该有四五千",
+     "url": "https://www.ithome.com/1/035/559.htm",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-02"
+  },
+  {
+   "key": "juejin",
+   "name": "掘金",
+   "en": "JUEJIN",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#12b58f,#0a8f70)",
+   "items": [
+    {
+     "title": "华为园区，为啥碰到的高颜值妹子总是外包牌，华为工牌的基本都是资深大姐...",
+     "url": "https://juejin.cn/post/7712008429045317666",
+     "extra": ""
+    },
+    {
+     "title": "前端转行干能干什么我转行试了下（被迫）",
+     "url": "https://juejin.cn/post/7714118505072017408",
+     "extra": ""
+    },
+    {
+     "title": "官方点名，DeepSeek Harness 的 4 个神级插件。",
+     "url": "https://juejin.cn/post/7707231949409026058",
+     "extra": ""
+    },
+    {
+     "title": "永别了，程序员！(转）",
+     "url": "https://juejin.cn/post/7705987138957328427",
+     "extra": ""
+    },
+    {
+     "title": "系统崩了，一屋子人在等 AI 出方案",
+     "url": "https://juejin.cn/post/7711258065815420964",
+     "extra": ""
+    },
+    {
+     "title": "WorkBuddy 最值得落地的 10 个技能，效率直接翻倍",
+     "url": "https://juejin.cn/post/7686407614478893108",
+     "extra": ""
+    },
+    {
+     "title": "2026 年值得关注的 8 款 AI 智能体工具",
+     "url": "https://juejin.cn/post/7677418026090233882",
+     "extra": ""
+    },
+    {
+     "title": "AI帮我生成了一个炫酷的3D大屏，上线3天就卡崩了",
+     "url": "https://juejin.cn/post/7708639137272102966",
+     "extra": ""
+    },
+    {
+     "title": "冷知识：国模又慢又贵，洋模又快又便宜！",
+     "url": "https://juejin.cn/post/7702013601234370596",
+     "extra": ""
+    },
+    {
+     "title": "AI会让程序员失业吗200年前的手工织工已经给出了答案",
+     "url": "https://juejin.cn/post/7685276242113019938",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-02"
+  },
+  {
+   "key": "weibo",
+   "name": "微博热搜",
+   "en": "WEIBO",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff8a5c,#e0563f)",
+   "items": [
+    {
+     "title": "华为6万员工工资升一等",
+     "url": "https://s.weibo.com/weibo?q=%23华为6万员工工资升一等%23",
+     "extra": "116.9万"
+    },
+    {
+     "title": "青稚知道自己叫肥波了",
+     "url": "https://s.weibo.com/weibo?q=%23青稚知道自己叫肥波了%23",
+     "extra": "84.9万"
+    },
+    {
+     "title": "从世界范围和历史纵深看中国经济",
+     "url": "https://s.weibo.com/weibo?q=%23从世界范围和历史纵深看中国经济%23",
+     "extra": "65.3万"
+    },
+    {
+     "title": "篮协被质疑选择性发声",
+     "url": "https://s.weibo.com/weibo?q=%23篮协被质疑选择性发声%23",
+     "extra": "50.7万"
+    },
+    {
+     "title": "WB老板回应一笙回KSG",
+     "url": "https://s.weibo.com/weibo?q=%23WB老板回应一笙回KSG%23",
+     "extra": "37.3万"
+    },
+    {
+     "title": "王一博新歌歌词是否越界",
+     "url": "https://s.weibo.com/weibo?q=%23王一博新歌歌词是否越界%23",
+     "extra": "36.1万"
+    },
+    {
+     "title": "沈晓明被查",
+     "url": "https://s.weibo.com/weibo?q=%23沈晓明被查%23",
+     "extra": "34.7万"
+    },
+    {
+     "title": "曝后会友期回门宴变动",
+     "url": "https://s.weibo.com/weibo?q=%23曝后会友期回门宴变动%23",
+     "extra": "32.0万"
+    },
+    {
+     "title": "张雪峰公司现状曝光",
+     "url": "https://s.weibo.com/weibo?q=%23张雪峰公司现状曝光%23",
+     "extra": "29.3万"
+    },
+    {
+     "title": "曝腾讯阿里字节转国产芯片",
+     "url": "https://s.weibo.com/weibo?q=%23曝腾讯阿里字节转国产芯片%23",
+     "extra": "25.9万"
+    }
+   ],
+   "fetched": "2026-12-02"
+  },
+  {
+   "key": "zhihu",
+   "name": "知乎热榜",
+   "en": "ZHIHU",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#5c9dff,#2f6bff)",
+   "items": [
+    {
+     "title": "广电总局部署微短剧专项治理，大幅降低霸总重生逆袭甜宠等内容占比，释放了什么信号",
+     "url": "https://www.zhihu.com/question/2111419011351237014",
+     "extra": "536 万"
+    },
+    {
+     "title": "如何看待 V2EX 爆出阿里云官方 CLI 在服务端返回一段伪装成报错的提示词注入诱导 AI 上报用户隐私信息",
+     "url": "https://www.zhihu.com/question/2111292153834033889",
+     "extra": "246 万"
+    },
+    {
+     "title": "华为给鸿蒙 6 万员工加工资，并授予鸿蒙团队集体大功连，对此你怎么看",
+     "url": "https://www.zhihu.com/question/2111543828570301726",
+     "extra": "223 万"
+    },
+    {
+     "title": "如何看待 steam 取消 2027 年 2 月新品节",
+     "url": "https://www.zhihu.com/question/2110976856694462236",
+     "extra": "151 万"
+    },
+    {
+     "title": "12 月 2 日国务院批准成立中国特种化工集团，特种化工包括什么背后有哪些重要意义",
+     "url": "https://www.zhihu.com/question/2111481647728281158",
+     "extra": "134 万"
+    },
+    {
+     "title": "西蒙斯走了芒格走了巴菲特也走了，这是否意味着一个投资时代的落幕",
+     "url": "https://www.zhihu.com/question/2111375914898384865",
+     "extra": "130 万"
+    },
+    {
+     "title": "如何看待吴艳妮通过拉力学院考核，拿到拉力赛照跨界玩赛车",
+     "url": "https://www.zhihu.com/question/2111356949317022796",
+     "extra": "129 万"
+    },
+    {
+     "title": "怎样看待厉娜口碑反转代言遭反噬，十几家合作品牌评论区被冲，网友称不换人就不买品牌方该怎样应对",
+     "url": "https://www.zhihu.com/question/2110717644881884293",
+     "extra": "128 万"
+    },
+    {
+     "title": "12 月初罕见大回暖，专家却集体预警寒潮风险，该怎么理解这场反常回暖的危险信号",
+     "url": "https://www.zhihu.com/question/2111058666912757195",
+     "extra": "124 万"
+    },
+    {
+     "title": "哈尔滨一初中 2026 级新生仅 3 人，家长不同意买校服，学校取消采购，这种情况以后会成为常态吗",
+     "url": "https://www.zhihu.com/question/2111389656331842200",
+     "extra": "124 万"
+    }
+   ],
+   "fetched": "2026-12-02"
+  },
+  {
+   "key": "bilibili",
+   "name": "B站",
+   "en": "BILIBILI",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff9ec2,#e0568f)",
+   "items": [
+    {
+     "title": "《绝区零》知更鸟角色展示 | 幕间飞行",
+     "url": "https://www.bilibili.com/BV1oa1SzYESK",
+     "extra": "手机游戏"
+    },
+    {
+     "title": "《你大爷还是你大爷》bilibili次元干杯",
+     "url": "https://www.bilibili.com/BV13f12zEERX",
+     "extra": "搞笑"
+    },
+    {
+     "title": "《少女前线：蓝蝶契约》破茧测试PV | 锋芒之间，裂茧成蝶",
+     "url": "https://www.bilibili.com/BV1Xf1xzoEiG",
+     "extra": "综合"
+    },
+    {
+     "title": "逆 天 擎 天 柱",
+     "url": "https://www.bilibili.com/BV1Ua1XzcEdN",
+     "extra": "影视剪辑"
+    },
+    {
+     "title": "当灭世灾异降临修仙世界，文明会如何发展（1）",
+     "url": "https://www.bilibili.com/BV1q91DzMEDw",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "学玩这首西班牙蜘蛛歌，超越1225%的西语初学者！",
+     "url": "https://www.bilibili.com/BV1Ha1gzcEti",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "Hello大家好，我是来自XLG的ZmjjKK",
+     "url": "https://www.bilibili.com/BV1FM1XzmEep",
+     "extra": "网络游戏"
+    },
+    {
+     "title": "德国正面临最大危机",
+     "url": "https://www.bilibili.com/BV1g31hzKE31",
+     "extra": "人文历史"
+    },
+    {
+     "title": "《毕业是你的谎言》",
+     "url": "https://www.bilibili.com/BV1db1VzfEw8",
+     "extra": "日常"
+    },
+    {
+     "title": "遗憾吗",
+     "url": "https://www.bilibili.com/BV1gU1QzhENc",
+     "extra": "演奏"
+    }
+   ],
+   "fetched": "2026-12-02"
+  },
+  {
+   "key": "douban",
+   "name": "豆瓣热话",
+   "en": "DOUBAN",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#3ecfae,#12b58f)",
+   "items": [
+    {
+     "title": "test1111",
+     "url": "https://www.douban.com/gallery/topic/108366/",
+     "extra": ""
+    },
+    {
+     "title": "2027减肥计划已严肃开启",
+     "url": "https://www.douban.com/gallery/topic/3667914/",
+     "extra": ""
+    },
+    {
+     "title": "严肃进入纯过日子时代",
+     "url": "https://www.douban.com/gallery/topic/3667913/",
+     "extra": "698"
+    },
+    {
+     "title": "只有实体书店才有的乐趣",
+     "url": "https://www.douban.com/gallery/topic/3667912/",
+     "extra": ""
+    },
+    {
+     "title": "晒晒小狗的过冬好物",
+     "url": "https://www.douban.com/gallery/topic/3667911/",
+     "extra": "233"
+    },
+    {
+     "title": "大学里的“信息差”残酷到什么地步",
+     "url": "https://www.douban.com/gallery/topic/3667910/",
+     "extra": ""
+    },
+    {
+     "title": "珍惜你身体里尚存的欲望",
+     "url": "https://www.douban.com/gallery/topic/3667909/",
+     "extra": ""
+    },
+    {
+     "title": "开始糊弄哪件事后日子反而轻松了",
+     "url": "https://www.douban.com/gallery/topic/3667908/",
+     "extra": ""
+    },
+    {
+     "title": "我佯装轻叹的平坦，其实每步都是难关",
+     "url": "https://www.douban.com/gallery/topic/3667907/",
+     "extra": ""
+    },
+    {
+     "title": "21天 · 隆冬共读",
+     "url": "https://www.douban.com/gallery/topic/3667890/",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-02"
+  }
+ ],
+ "errors": []
+}
