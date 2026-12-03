@@ -1,0 +1,368 @@
+{
+ "date": "2026-12-04",
+ "generatedAt": "2026-12-04T06:02:10+08:00",
+ "week": "星期五",
+ "boards": [
+  {
+   "key": "itzhijia",
+   "name": "IT之家",
+   "en": "ITHOME",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#7a96ff,#3d5bff)",
+   "items": [
+    {
+     "title": "小米 18 标准版真机外观首发：简洁白色机身，小米史上最强标准版影像系统",
+     "url": "https://www.ithome.com/1/036/126.htm",
+     "extra": ""
+    },
+    {
+     "title": "小米 Xiaomi 智能音箱 2 Pro 上架：球形设计搭配全新陪伴屏，内置超级小爱专家模式",
+     "url": "https://www.ithome.com/1/036/194.htm",
+     "extra": ""
+    },
+    {
+     "title": "苹果 iOS 输入法“文字恐怖谷”引热议，打出“学校”自动联想“贵阳市”",
+     "url": "https://www.ithome.com/1/036/215.htm",
+     "extra": ""
+    },
+    {
+     "title": "告别“大黑边”！微信 iOS 版 8.0.81 全面适配 iPhone Duo，还有液态玻璃",
+     "url": "https://www.ithome.com/1/036/555.htm",
+     "extra": ""
+    },
+    {
+     "title": "黄仁勋“突袭”现身英伟达 GTC 大会：身着 Dior 夹克，调侃“两周没见到英伟达了”",
+     "url": "https://www.ithome.com/1/036/057.htm",
+     "extra": ""
+    },
+    {
+     "title": "小米 18 标准版手机搭载双两亿徕卡影像，Deco 微凸起",
+     "url": "https://www.ithome.com/1/036/105.htm",
+     "extra": ""
+    },
+    {
+     "title": "比特币大跌！今日已有 13 个分别内含 50 枚 BTC 的沉寂约 17 年的地址被激活",
+     "url": "https://www.ithome.com/1/036/535.htm",
+     "extra": ""
+    },
+    {
+     "title": "“蹭饭”攻略失效：12306 高铁商务座计费改为 100km 起步，12 月 28 日起施行",
+     "url": "https://www.ithome.com/1/036/585.htm",
+     "extra": ""
+    },
+    {
+     "title": "消息称苹果 iPhone 20 Pro 边框更窄，但仍难实现完全无边框",
+     "url": "https://www.ithome.com/1/036/082.htm",
+     "extra": ""
+    },
+    {
+     "title": "首次下放标准版，小米 18 手机支持“传奇一瞬”功能",
+     "url": "https://www.ithome.com/1/036/114.htm",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-03"
+  },
+  {
+   "key": "juejin",
+   "name": "掘金",
+   "en": "JUEJIN",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#12b58f,#0a8f70)",
+   "items": [
+    {
+     "title": "华为园区，为啥碰到的高颜值妹子总是外包牌，华为工牌的基本都是资深大姐...",
+     "url": "https://juejin.cn/post/7712008429045317666",
+     "extra": ""
+    },
+    {
+     "title": "前端转行干能干什么我转行试了下（被迫）",
+     "url": "https://juejin.cn/post/7714118505072017408",
+     "extra": ""
+    },
+    {
+     "title": "AI项目实战日记ep1：从零做一个 AI 日志分析助手",
+     "url": "https://juejin.cn/post/7677397089275281448",
+     "extra": ""
+    },
+    {
+     "title": "永别了，程序员！(转）",
+     "url": "https://juejin.cn/post/7705987138957328427",
+     "extra": ""
+    },
+    {
+     "title": "Three.js 医院三维大屏实战：Codex + Blender MCP + React 从建模到交互全流程",
+     "url": "https://juejin.cn/post/7700887980140429322",
+     "extra": ""
+    },
+    {
+     "title": "理解 Transformer",
+     "url": "https://juejin.cn/post/7691530846752981007",
+     "extra": ""
+    },
+    {
+     "title": "WorkBuddy 最值得落地的 10 个技能，效率直接翻倍",
+     "url": "https://juejin.cn/post/7686407614478893108",
+     "extra": ""
+    },
+    {
+     "title": "AI 测试提效  别搞万能 Skill，推荐用 5 个 Agent Skill 串起 UI 自动化全流程",
+     "url": "https://juejin.cn/post/7670593377075773491",
+     "extra": ""
+    },
+    {
+     "title": "什么是 RAG如何用 RAG 实现一个用户记忆",
+     "url": "https://juejin.cn/post/7683339702867542058",
+     "extra": ""
+    },
+    {
+     "title": "字节太牛了，爽用 Trae Work 取代小龙虾，AI 自动设计封面和数据可视化",
+     "url": "https://juejin.cn/post/7676872250231029806",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-03"
+  },
+  {
+   "key": "weibo",
+   "name": "微博热搜",
+   "en": "WEIBO",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff8a5c,#e0563f)",
+   "items": [
+    {
+     "title": "后会友期 变质",
+     "url": "https://s.weibo.com/weibo?q=%23后会友期 变质%23",
+     "extra": "7.4万"
+    },
+    {
+     "title": "顾居居晒青稚白小纯夏决数据",
+     "url": "https://s.weibo.com/weibo?q=%23顾居居晒青稚白小纯夏决数据%23",
+     "extra": "5.3万"
+    },
+    {
+     "title": "法润青春宪在启程",
+     "url": "https://s.weibo.com/weibo?q=%23法润青春宪在启程%23",
+     "extra": "5.0万"
+    },
+    {
+     "title": "红楼梦的小戏骨们就这样暴力长开",
+     "url": "https://s.weibo.com/weibo?q=%23红楼梦的小戏骨们就这样暴力长开%23",
+     "extra": "4.8万"
+    },
+    {
+     "title": "Viper与BLG的约定",
+     "url": "https://s.weibo.com/weibo?q=%23Viper与BLG的约定%23",
+     "extra": "4.1万"
+    },
+    {
+     "title": "中戏演员说600一天没法接",
+     "url": "https://s.weibo.com/weibo?q=%23中戏演员说600一天没法接%23",
+     "extra": "4.0万"
+    },
+    {
+     "title": "我国癌症从感染型向生活型转变",
+     "url": "https://s.weibo.com/weibo?q=%23我国癌症从感染型向生活型转变%23",
+     "extra": "3.9万"
+    },
+    {
+     "title": "爱情公寓AI短片作者向娄艺潇道歉",
+     "url": "https://s.weibo.com/weibo?q=%23爱情公寓AI短片作者向娄艺潇道歉%23",
+     "extra": "3.8万"
+    },
+    {
+     "title": "世界泳联回应张展硕夺冠",
+     "url": "https://s.weibo.com/weibo?q=%23世界泳联回应张展硕夺冠%23",
+     "extra": "3.6万"
+    },
+    {
+     "title": "奶茶大战又要来了吗",
+     "url": "https://s.weibo.com/weibo?q=%23奶茶大战又要来了吗%23",
+     "extra": "3.3万"
+    }
+   ],
+   "fetched": "2026-12-03"
+  },
+  {
+   "key": "zhihu",
+   "name": "知乎热榜",
+   "en": "ZHIHU",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#5c9dff,#2f6bff)",
+   "items": [
+    {
+     "title": "巴菲特身家千亿却几十年住在奥马哈的老房子里，他为什么对消费毫无兴趣",
+     "url": "https://www.zhihu.com/question/2111377648815548354",
+     "extra": "534 万"
+    },
+    {
+     "title": "如何评价 Minimax 将要发布的模型 M4",
+     "url": "https://www.zhihu.com/question/2111840738552047329",
+     "extra": "378 万"
+    },
+    {
+     "title": "宇宙里有没有可能存在既不自转也不公转的星球",
+     "url": "https://www.zhihu.com/question/2111149249610175133",
+     "extra": "105 万"
+    },
+    {
+     "title": "RTX5070Ti 跌破万元大关，这个价位是否值得入手",
+     "url": "https://www.zhihu.com/question/2111252385414882359",
+     "extra": "100 万"
+    },
+    {
+     "title": "男子称因拒二房东年租从两千暴涨至两万，遭其泼粪围车，这种涨租幅度合理吗二房东会面临哪些法律处罚",
+     "url": "https://www.zhihu.com/question/2111509353458917391",
+     "extra": "94 万"
+    },
+    {
+     "title": "存在唱功好，但难听的人吗",
+     "url": "https://www.zhihu.com/question/2101721417427563447",
+     "extra": "91 万"
+    },
+    {
+     "title": "为什么这次蓝营输的特别惨",
+     "url": "https://www.zhihu.com/question/2110393262230061089",
+     "extra": "87 万"
+    },
+    {
+     "title": "AI 打破了教授的知识垄断，让大学教授丧失了大部分价值，大学教授这个职业会不会没落",
+     "url": "https://www.zhihu.com/question/2072279665423673173",
+     "extra": "86 万"
+    },
+    {
+     "title": "特种兵每天训练那么严重，会给身体留下后遗症吗",
+     "url": "https://www.zhihu.com/question/2010024709601894472",
+     "extra": "85 万"
+    },
+    {
+     "title": "如何评价《一人之下》第 787（843）话",
+     "url": "https://www.zhihu.com/question/2111975334379775353",
+     "extra": "84 万"
+    }
+   ],
+   "fetched": "2026-12-03"
+  },
+  {
+   "key": "bilibili",
+   "name": "B站",
+   "en": "BILIBILI",
+   "span": 1,
+   "grad": "linear-gradient(135deg,#ff9ec2,#e0568f)",
+   "items": [
+    {
+     "title": "《我乘着风飞过来》素不相识的网友一人一句",
+     "url": "https://www.bilibili.com/BV1Mr1ezGEva",
+     "extra": "翻唱"
+    },
+    {
+     "title": "摆摊卖烤冷面教程，演示一下我是怎么做的。",
+     "url": "https://www.bilibili.com/BV1FR1azREJk",
+     "extra": "美食记录"
+    },
+    {
+     "title": "《不完全燃烧》首曝PV | 原爆点",
+     "url": "https://www.bilibili.com/BV1Y11kzrEMd",
+     "extra": "网络游戏"
+    },
+    {
+     "title": "此心已尽，此路无悔，此局皆好！",
+     "url": "https://www.bilibili.com/BV1uT1QzbEmM",
+     "extra": "校园学习"
+    },
+    {
+     "title": "多 动 症 4.0（宋老虎番外篇）",
+     "url": "https://www.bilibili.com/BV1dhyrzME9J",
+     "extra": "鬼畜剧场"
+    },
+    {
+     "title": "德国正面临最大危机",
+     "url": "https://www.bilibili.com/BV1g31hzKE31",
+     "extra": "人文历史"
+    },
+    {
+     "title": "Hello大家好，我是来自XLG的ZmjjKK",
+     "url": "https://www.bilibili.com/BV1FM1XzmEep",
+     "extra": "网络游戏"
+    },
+    {
+     "title": "当灭世灾异降临修仙世界，文明会如何发展（1）",
+     "url": "https://www.bilibili.com/BV1q91DzMEDw",
+     "extra": "单机游戏"
+    },
+    {
+     "title": "遗憾吗",
+     "url": "https://www.bilibili.com/BV1gU1QzhENc",
+     "extra": "演奏"
+    },
+    {
+     "title": "《绝区零》知更鸟角色展示 | 幕间飞行",
+     "url": "https://www.bilibili.com/BV1oa1SzYESK",
+     "extra": "手机游戏"
+    }
+   ],
+   "fetched": "2026-12-03"
+  },
+  {
+   "key": "douban",
+   "name": "豆瓣热话",
+   "en": "DOUBAN",
+   "span": 2,
+   "grad": "linear-gradient(135deg,#3ecfae,#12b58f)",
+   "items": [
+    {
+     "title": "你不能只在赢的时候才喜欢自己",
+     "url": "https://www.douban.com/gallery/topic/3667915/",
+     "extra": ""
+    },
+    {
+     "title": "test1111",
+     "url": "https://www.douban.com/gallery/topic/108366/",
+     "extra": ""
+    },
+    {
+     "title": "2027减肥计划已严肃开启",
+     "url": "https://www.douban.com/gallery/topic/3667914/",
+     "extra": ""
+    },
+    {
+     "title": "严肃进入纯过日子时代",
+     "url": "https://www.douban.com/gallery/topic/3667913/",
+     "extra": "2416"
+    },
+    {
+     "title": "只有实体书店才有的乐趣",
+     "url": "https://www.douban.com/gallery/topic/3667912/",
+     "extra": "770"
+    },
+    {
+     "title": "晒晒小狗的过冬好物",
+     "url": "https://www.douban.com/gallery/topic/3667911/",
+     "extra": "764"
+    },
+    {
+     "title": "大学里的“信息差”残酷到什么地步",
+     "url": "https://www.douban.com/gallery/topic/3667910/",
+     "extra": ""
+    },
+    {
+     "title": "珍惜你身体里尚存的欲望",
+     "url": "https://www.douban.com/gallery/topic/3667909/",
+     "extra": ""
+    },
+    {
+     "title": "开始糊弄哪件事后日子反而轻松了",
+     "url": "https://www.douban.com/gallery/topic/3667908/",
+     "extra": ""
+    },
+    {
+     "title": "我佯装轻叹的平坦，其实每步都是难关",
+     "url": "https://www.douban.com/gallery/topic/3667907/",
+     "extra": ""
+    }
+   ],
+   "fetched": "2026-12-03"
+  }
+ ],
+ "errors": []
+}
