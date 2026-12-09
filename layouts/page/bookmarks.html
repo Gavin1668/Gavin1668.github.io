@@ -62,18 +62,19 @@
 .bm-group-head{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line,#e5e7eb);}
 .bm-group-head h3{font-size:14px;font-weight:700;margin:0;color:inherit;letter-spacing:.02em;}
 .bm-group-head span{font-size:11.5px;color:var(--sub,#6b7280);}
-.bm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:5px 10px;}
-.bm-row{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:9px;text-decoration:none;color:inherit;border:1px solid transparent;transition:background .18s,border-color .18s;}
-.bm-row:hover{background:var(--accent-soft,#faf3e0);border-color:var(--line,#e5e7eb);}
-.bm-ico{width:28px;height:28px;flex-shrink:0;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;}
+.bm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.bm-row{position:relative;display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden;}
+.bm-row:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.08);border-color:var(--accent,#e0a526);}
+.bm-ico{width:46px;height:46px;flex-shrink:0;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;}
 .bm-ico.has-logo{background:#fff !important;border:1px solid var(--line,#e5e7eb);}
-.bm-letter{font-size:12.5px;font-weight:800;line-height:1;}
-.bm-ico img{position:absolute;inset:0;margin:auto;width:17px;height:17px;object-fit:contain;}
-.bm-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-.bm-name{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink,#1a1a2e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.bm-desc{font-size:11px;line-height:1.4;color:var(--sub,#6b7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.bm-go{font-size:11px;color:#9ca3af;opacity:0;transition:opacity .18s,transform .18s;flex-shrink:0;}
-.bm-row:hover .bm-go{opacity:1;transform:translateX(1px);color:var(--accent-text,#9a6700);}
+.bm-ico.has-logo .bm-letter{color:var(--ink,#1a1a2e);}
+.bm-letter{font-size:18px;font-weight:800;line-height:1;}
+.bm-ico img{position:absolute;inset:0;margin:auto;width:26px;height:26px;object-fit:contain;}
+.bm-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.bm-name{font-size:14.5px;font-weight:700;line-height:1.3;color:var(--ink,#1a1a2e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bm-desc{font-size:12px;line-height:1.5;color:var(--sub,#6b7280);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.bm-go{position:absolute;top:13px;right:13px;font-size:14px;color:#9ca3af;opacity:0;transition:opacity .18s,transform .18s,color .18s;flex-shrink:0;}
+.bm-row:hover .bm-go{opacity:1;transform:translateX(2px);color:var(--accent-text,#9a6700);}
 .bm-body{margin-top:36px;padding-top:22px;border-top:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.8;color:var(--ink,#1a1a2e);}
 .bm-body h2{font-size:17px;font-weight:700;margin:26px 0 10px;}
 .bm-body h2:first-child{margin-top:0;}
@@ -100,7 +101,12 @@
   .tool-card .tc-arrow{top:12px;right:12px;font-size:13px;}
   .tool-card .tc-external-badge{top:12px;right:34px;font-size:9px;padding:1px 5px;}
   .bm-body{font-size:13.5px;}
-  .bm-grid{grid-template-columns:1fr;}
+  .bm-grid{grid-template-columns:1fr;gap:10px;}
+  .bm-row{padding:12px 14px;gap:10px;}
+  .bm-ico{width:38px;height:38px;}
+  .bm-ico img{width:22px;height:22px;}
+  .bm-name{font-size:14px;}
+  .bm-go{top:11px;right:11px;font-size:13px;}
 }
 </style>
 <div class="tools-page">
@@ -127,7 +133,7 @@
         <div class="tc-body">
           <h3 class="tc-title">{{ .name }}</h3>
           <p class="tc-desc">{{ .desc }}</p>
-          {{ with .tag }}<span class="tc-tag">{{ . }}</span>{{ end }}
+          {{ with .tag }}<span class="tc-tag">{{ .tag }}</span>{{ end }}
         </div>
         <span class="tc-external-badge">↗ 外部</span>
         <span class="tc-arrow">↗</span>
