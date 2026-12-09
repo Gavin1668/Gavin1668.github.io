@@ -87,6 +87,15 @@
 .bm-body a{color:var(--accent-text,#9a6700);text-decoration:none;}
 .bm-body a:hover{text-decoration:underline;}
 .bm-body blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent,#e0a526);color:var(--sub,#6b7280);}
+.bm-submit{margin-top:34px;padding:20px 22px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);}
+.bm-submit h2{font-size:16px;font-weight:700;margin:0 0 6px;color:inherit;}
+.bm-submit p{font-size:12.5px;color:var(--sub,#6b7280);margin:0 0 16px;line-height:1.6;}
+.bm-field{margin-bottom:13px;}
+.bm-field label{display:block;font-size:12.5px;color:var(--sub,#6b7280);margin-bottom:5px;}
+.bm-field input,.bm-field textarea{width:100%;box-sizing:border-box;padding:10px 13px;border:1px solid var(--line,#e5e7eb);border-radius:10px;font-size:13.5px;background:var(--bg,#f5f5fa);color:var(--ink,#1a1a2e);outline:none;}
+.bm-field input:focus,.bm-field textarea:focus{border-color:var(--accent,#e0a526);}
+.bm-submit-btn{padding:11px 18px;border:none;border-radius:11px;background:var(--accent,#e0a526);color:var(--accent-ink,#1a1a2e);font-size:13.5px;font-weight:600;cursor:pointer;}
+.bm-submit-btn:hover{filter:brightness(1.05);}
 @media (max-width:900px){
   .bm-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
 }
@@ -175,11 +184,43 @@
   </section>
   {{ end }}
 
+  <section class="bm-submit">
+    <h2>推荐一个站点</h2>
+    <p>填好后会跳转到 GitHub 提交一条建议，站长审核通过后再收录；提交时需要登录 GitHub 账号。</p>
+    <form id="siteSuggestForm" onsubmit="return openSiteIssue(event)">
+      <div class="bm-field"><label for="ssName">站点名称 *</label><input id="ssName" name="name" required maxlength="60" autocomplete="off"></div>
+      <div class="bm-field"><label for="ssUrl">链接 *</label><input id="ssUrl" name="url" type="url" required placeholder="https://" autocomplete="off"></div>
+      <div class="bm-field"><label for="ssGroup">建议分组（可选）</label><input id="ssGroup" name="group" maxlength="30" placeholder="如：AI 工具" autocomplete="off"></div>
+      <div class="bm-field"><label for="ssDesc">简介（可选）</label><textarea id="ssDesc" name="desc" rows="3" maxlength="200"></textarea></div>
+      <button type="submit" class="bm-submit-btn">提交到 GitHub 审核</button>
+    </form>
+  </section>
+
   {{ with .Content }}
   <div class="bm-body">{{ . }}</div>
   {{ end }}
 </div>
 
+<script>
+function openSiteIssue(e){
+  e.preventDefault();
+  var name=document.getElementById('ssName').value.trim();
+  var url=document.getElementById('ssUrl').value.trim();
+  var group=document.getElementById('ssGroup').value.trim();
+  var desc=document.getElementById('ssDesc').value.trim();
+  if(!name||!url){return false;}
+  var title='【站点推荐】'+name;
+  var lines=['## 推荐站点','','- 名称：'+name,'- 链接：'+url];
+  if(group){lines.push('- 建议分组：'+group);}
+  if(desc){lines.push('- 简介：'+desc);}
+  lines.push('','<!-- 站长审核通过后收录进书签，未通过会关闭这条 Issue -->');
+  var body=lines.join('\n');
+  var base='https://github.com/Gavin1668/gavin1668.github.io/issues/new';
+  var qs='?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+  window.open(base+qs,'_blank','noopener');
+  return false;
+}
+</script>
 {{ partial "blog/footer.html" . }}
 {{ end }}
 

@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: Gavin1668/gavin1668.github.io
+  branch: main
+
+media_folder: static/img/uploads
+public_folder: /img/uploads
+
+collections:
+  # ===== 文章 =====
+  - name: posts
+    label: 文章
+    folder: content/post
+    create: true
+    format: yaml-frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string, hint: "URL 后缀，英文小写连字符，如 ai-speaking-20min" }
+      - { label: 描述, name: description, widget: text, required: false }
+      - { label: 封面图, name: image, widget: image, required: false, media_folder: static/img/covers, public_folder: /img/covers }
+      - { label: 发布日期, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", format: "YYYY-MM-DD" }
+      - { label: 更新日期, name: lastmod, widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: "HH:mm", format: "YYYY-MM-DD" }
+      - { label: 分类, name: categories, widget: list, required: false, field: { name: category, widget: string } }
+      - { label: 标签, name: tags, widget: list, required: false, field: { name: tag, widget: string } }
+      - { label: 正文, name: body, widget: markdown }
+
+  # ===== 书签页 =====
+  - name: bookmarks-page
+    label: 书签与站点
+    files:
+      - name: bookmarks
+        label: 书签
+        file: content/page/bookmarks.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: Slug, name: slug, widget: string }
+          - { label: 描述, name: description, widget: text, required: false }
+          - label: 常读博客
+            name: blogs
+            widget: list
+            required: false
+            fields:
+              - { name: name, widget: string, label: 名称 }
+              - { name: desc, widget: text, label: 简介, required: false }
+              - { name: url, widget: string, label: 链接 }
+              - { name: tag, widget: string, label: 标签, required: false }
+              - { name: logo, widget: string, label: 图标地址, required: false }
+              - { name: bg, widget: string, label: 底色, required: false }
+              - { name: letter, widget: string, label: 首字, required: false }
+          - label: 站点分组
+            name: site_groups
+            widget: list
+            required: false
+            fields:
+              - { name: title, widget: string, label: 分组名 }
+              - { name: note, widget: string, label: 备注, required: false }
+              - label: 站点
+                name: items
+                widget: list
+                fields:
+                  - { name: name, widget: string, label: 名称 }
+                  - { name: desc, widget: text, label: 简介, required: false }
+                  - { name: url, widget: string, label: 链接 }
+                  - { name: logo, widget: string, label: 图标地址, required: false }
+                  - { name: bg, widget: string, label: 底色, required: false }
+                  - { name: letter, widget: string, label: 首字, required: false }
+          - { label: 页面正文, name: body, widget: markdown, required: false }
+
+      - name: english
+        label: 英语空间
+        file: content/page/english.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: Slug, name: slug, widget: string }
+          - { label: 页面标题覆盖, name: sitesTitle, widget: string, required: false }
+          - { label: 描述, name: description, widget: text, required: false }
+          - label: 站点分组
+            name: site_groups
+            widget: list
+            required: false
+            fields:
+              - { name: title, widget: string, label: 分组名 }
+              - { name: note, widget: string, label: 备注, required: false }
+              - label: 站点
+                name: items
+                widget: list
+                fields:
+                  - { name: name, widget: string, label: 名称 }
+                  - { name: desc, widget: text, label: 简介, required: false }
+                  - { name: url, widget: string, label: 链接 }
+                  - { name: logo, widget: string, label: 图标地址, required: false }
+                  - { name: bg, widget: string, label: 底色, required: false }
+                  - { name: letter, widget: string, label: 首字, required: false }
+          - { label: 页面正文, name: body, widget: markdown, required: false }
+
+  # ===== 百站计划 =====
+  - name: sites-page
+    label: 百站计划
+    files:
+      - name: sites
+        label: 百站计划
+        file: content/page/sites.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: Slug, name: slug, widget: string }
+          - { label: 总站数, name: sites_total, widget: number, required: false }
+          - label: 站点条目
+            name: site_items
+            widget: list
+            required: false
+            fields:
+              - { name: name, widget: string, label: 名称 }
+              - { name: url, widget: string, label: 链接 }
+              - { name: kind, widget: string, label: 类型, required: false }
+              - { name: desc, widget: text, label: 简介, required: false }
+              - { name: released, widget: string, label: 上线日期, required: false }
+          - { label: 页面正文, name: body, widget: markdown, required: false }
+
+  # ===== 工具页 =====
+  - name: tools-page
+    label: 工具箱
+    files:
+      - name: tools
+        label: 工具页
+        file: content/page/tools.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: Slug, name: slug, widget: string }
+          - { label: 描述, name: description, widget: text, required: false }
+          - label: 自研工具
+            name: tools
+            widget: list
+            required: false
+            fields:
+              - { name: name, widget: string, label: 名称 }
+              - { name: icon, widget: string, label: 图标, required: false }
+              - { name: desc, widget: text, label: 简介, required: false }
+              - { name: url, widget: string, label: 链接 }
+              - { name: tag, widget: string, label: 标签, required: false }
+              - { name: external, widget: boolean, label: 站外链接, required: false }
+          - label: 外站工具
+            name: sites
+            widget: list
+            required: false
+            fields:
+              - { name: name, widget: string, label: 名称 }
+              - { name: desc, widget: text, label: 简介, required: false }
+              - { name: url, widget: string, label: 链接 }
+              - { name: tag, widget: string, label: 标签, required: false }
+              - { name: logo, widget: string, label: 图标地址, required: false }
+              - { name: bg, widget: string, label: 底色, required: false }
+              - { name: letter, widget: string, label: 首字, required: false }
