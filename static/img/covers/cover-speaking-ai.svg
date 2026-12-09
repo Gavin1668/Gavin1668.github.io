@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#f5f5fa"/>
+  <circle cx="1270" cy="240" r="330" fill="#e0a526" fill-opacity=".16"/>
+  <circle cx="1270" cy="240" r="210" fill="none" stroke="#e0a526" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M1150 200h180a40 40 0 0 1 40 40v30a40 40 0 0 1-40 40h-90l-34 34v-34h-56a40 40 0 0 1-40-40v-30a40 40 0 0 1 40-40z" fill="#e0a526"/>
+  <circle cx="1210" cy="255" r="12" fill="#1a1a2e"/>
+  <circle cx="1260" cy="255" r="12" fill="#1a1a2e"/>
+  <circle cx="1310" cy="255" r="12" fill="#1a1a2e"/>
+  <text x="110" y="180" fill="#3a5a40" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="8">AI SPEAKING · 20 MIN / DAY</text>
+  <text x="110" y="430" fill="#1a1a2e" font-family="Arial, Helvetica, sans-serif" font-size="140" font-weight="800" letter-spacing="-6">SPEAK</text>
+  <text x="110" y="575" fill="#e0a526" font-family="Arial, Helvetica, sans-serif" font-size="140" font-weight="800" letter-spacing="-6">ENGLISH.</text>
+  <path d="M110 650h540" stroke="#e5e7eb" stroke-width="3"/>
+  <text x="110" y="720" fill="#6b7280" font-family="Arial, Helvetica, sans-serif" font-size="30">每天 20 分钟，从不敢开口到能全英文聊。</text>
+</svg>
