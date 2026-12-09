@@ -133,7 +133,7 @@
         <div class="tc-body">
           <h3 class="tc-title">{{ .name }}</h3>
           <p class="tc-desc">{{ .desc }}</p>
-          {{ with .tag }}<span class="tc-tag">{{ .tag }}</span>{{ end }}
+          {{ with .tag }}<span class="tc-tag">{{ . }}</span>{{ end }}
         </div>
         <span class="tc-external-badge">↗ 外部</span>
         <span class="tc-arrow">↗</span>
