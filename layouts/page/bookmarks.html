@@ -146,7 +146,7 @@
   {{ with .Params.site_groups }}
   <section class="bm-sites">
     <div class="bm-sites-head">
-      <h2>常用站点</h2>
+      <h2>{{ $.Params.sitesTitle | default "常用站点" }}</h2>
       <span>{{ len . }} 组 · 图标加载失败时显示纯色首字</span>
     </div>
     {{ range . }}
