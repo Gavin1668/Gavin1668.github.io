@@ -318,6 +318,12 @@ site_groups:
         logo: "https://pkmer.cn/img/favicon.ico"
         bg: "#7c3aed"
         letter: "P"
+      - name: "开源榜"
+        desc: "中文开源项目发现与选型：热门、飙升、主题榜与项目对比"
+        url: "https://kaiyuanbang.cn/zh-cn/"
+        logo: "https://kaiyuanbang.cn/assets/img/favicon.ico"
+        bg: "#0ea5e9"
+        letter: "开"
   - title: "效率与工具"
     note: "每天要用的那类"
     items:
