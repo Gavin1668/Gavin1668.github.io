@@ -1,0 +1,130 @@
+{{ define "body-class" }}blog-v4{{ end }}
+
+{{ define "main" }}
+{{ partial "blog/header.html" . }}
+<style>
+.kc-page{width:100%;max-width:1080px;margin:0 auto;padding:clamp(28px,4vw,44px) 20px 60px;}
+.kc-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+.kc-search{flex:1;min-width:200px;box-sizing:border-box;padding:10px 13px;border:1px solid var(--line,#e5e7eb);border-radius:10px;font-size:13.5px;background:var(--bg,#f5f5fa);color:var(--ink,#1a1a2e);outline:none;}
+.kc-search:focus{border-color:var(--accent,#e0a526);}
+.kc-tags-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;}
+.kc-chip{border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);color:var(--sub,#6b7280);border-radius:99px;padding:5px 13px;font-size:12px;cursor:pointer;transition:all .18s;}
+.kc-chip:hover{border-color:var(--accent,#e0a526);color:var(--accent-text,#9a6700);}
+.kc-chip.active{background:var(--accent,#e0a526);color:var(--accent-ink,#1a1a2e);border-color:var(--accent,#e0a526);}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.kc-card{perspective:1200px;cursor:pointer;min-height:210px;}
+.kc-inner{position:relative;width:100%;min-height:210px;transition:transform .5s;transform-style:preserve-3d;}
+.kc-card.flipped .kc-inner{transform:rotateY(180deg);}
+.kc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line,#e5e7eb);border-radius:16px;background:var(--card,#fff);padding:18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;}
+.kc-back{transform:rotateY(180deg);}
+.kc-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.kc-tag{font-size:10.5px;font-weight:600;color:var(--accent-text,#9a6700);background:var(--accent-soft,#faf3e0);padding:2px 8px;border-radius:99px;letter-spacing:.03em;}
+.kc-title{font-size:15px;font-weight:700;line-height:1.45;margin:0;color:var(--ink,#1a1a2e);}
+.kc-hint{margin-top:auto;font-size:11.5px;color:var(--sub,#6b7280);}
+.kc-answer{font-size:13.5px;line-height:1.7;color:var(--ink,#1a1a2e);margin:0;overflow:auto;}
+.kc-empty{display:none;text-align:center;color:var(--sub,#6b7280);padding:34px 10px;font-size:13.5px;}
+.kc-body{margin-top:30px;padding-top:20px;border-top:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.8;color:var(--ink,#1a1a2e);}
+@media (max-width:480px){
+  .kc-page{padding:20px 14px 40px;}
+  .kc-grid{grid-template-columns:1fr;gap:12px;}
+}
+</style>
+<div class="kc-page">
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <h1 class="sec-title">{{ .Title }}</h1>
+    <span class="sec-line"></span>
+    <a class="sec-link" href="{{ "/" | relURL }}">返回首页 →</a>
+  </div>
+
+  {{ with .Params.cards }}
+  <div class="kc-toolbar">
+    <input id="kcSearch" class="kc-search" type="search" placeholder="搜索标题、解释或标签…" autocomplete="off">
+  </div>
+  <div class="kc-tags-bar" id="tagBar"></div>
+  <div class="kc-grid" id="kcGrid">
+    {{ range . }}
+    <article class="kc-card" data-tags="{{ delimit .tags "," }}">
+      <div class="kc-inner">
+        <div class="kc-face kc-front">
+          {{ with .tags }}
+          <div class="kc-tags">{{ range . }}<span class="kc-tag">{{ . }}</span>{{ end }}</div>
+          {{ end }}
+          <h3 class="kc-title">{{ .title }}</h3>
+          <span class="kc-hint">点击翻面看答案 ↻</span>
+        </div>
+        <div class="kc-face kc-back">
+          <p class="kc-answer">{{ .answer }}</p>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  <div class="kc-empty" id="kcEmpty">没有匹配的知识点，换个关键词或标签试试。</div>
+  {{ end }}
+
+  {{ with .Content }}
+  <div class="kc-body">{{ . }}</div>
+  {{ end }}
+</div>
+
+<script>
+(function(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.kc-card'));
+  var bar=document.getElementById('tagBar');
+  var input=document.getElementById('kcSearch');
+  var empty=document.getElementById('kcEmpty');
+  if(!cards.length) return;
+
+  var tagSet=[];
+  cards.forEach(function(c){
+    (c.dataset.tags||'').split(',').forEach(function(t){
+      t=t.trim();
+      if(t && tagSet.indexOf(t)===-1) tagSet.push(t);
+    });
+  });
+
+  var activeTag='';
+  function chip(label,tag){
+    var b=document.createElement('button');
+    b.className='kc-chip'+(tag===activeTag?' active':'');
+    b.textContent=label;
+    b.addEventListener('click',function(){
+      activeTag=(tag===activeTag)?'':tag;
+      bar.querySelectorAll('.kc-chip').forEach(function(x){x.classList.remove('active');});
+      if(!activeTag){bar.querySelector('[data-tag=""]').classList.add('active');}
+      else{b.classList.add('active');}
+      apply();
+    });
+    b.dataset.tag=tag;
+    return b;
+  }
+  bar.appendChild(chip('全部',''));
+  tagSet.forEach(function(t){bar.appendChild(chip(t,t));});
+
+  function apply(){
+    var q=(input.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var tags=(c.dataset.tags||'').split(',').map(function(s){return s.trim();});
+      var okTag=!activeTag||tags.indexOf(activeTag)!==-1;
+      var text=(c.dataset.tags+' '+c.querySelector('.kc-title').textContent+' '+c.querySelector('.kc-answer').textContent).toLowerCase();
+      var okQ=!q||text.indexOf(q)!==-1;
+      var show=okTag&&okQ;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    empty.style.display=visible?'none':'block';
+  }
+
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){c.classList.toggle('flipped');});
+  });
+  input.addEventListener('input',apply);
+})();
+</script>
+{{ partial "blog/footer.html" . }}
+{{ end }}
+
+{{ define "left-sidebar" }}{{ end }}
+{{ define "right-sidebar" }}{{ end }}
