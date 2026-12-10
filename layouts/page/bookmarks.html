@@ -126,14 +126,20 @@
     <a class="sec-link" href="{{ "/" | relURL }}">返回首页 →</a>
   </div>
 
-  {{ $all := slice }}
-  {{ with .Params.blogs }}{{ range . }}{{ $all = $all | append . }}{{ end }}{{ end }}
-  {{ with .Params.site_groups }}{{ range . }}{{ range .items }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
-  {{ $n := len $all }}
-  {{ if gt $n 0 }}
-  {{ $start := 0 }}{{ if gt $n 5 }}{{ $start = sub $n 5 }}{{ end }}
   {{ $recent := slice }}
-  {{ range seq $start (sub $n 1) }}{{ $recent = $recent | append (index $all .) }}{{ end }}
+  {{ with .Params.recent }}
+    {{ $recent = first 5 . }}
+  {{ else }}
+    {{ $all := slice }}
+    {{ with $.Params.blogs }}{{ range . }}{{ $all = $all | append . }}{{ end }}{{ end }}
+    {{ with $.Params.site_groups }}{{ range . }}{{ range .items }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
+    {{ $n := len $all }}
+    {{ if gt $n 0 }}
+    {{ $start := 0 }}{{ if gt $n 5 }}{{ $start = sub $n 5 }}{{ end }}
+    {{ range seq $start (sub $n 1) }}{{ $recent = $recent | append (index $all .) }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if gt (len $recent) 0 }}
   <section class="sites-sec bm-sites">
     <div class="bm-sites-head">
       <h2>最近添加</h2>
