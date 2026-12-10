@@ -152,3 +152,25 @@ collections:
               - { name: logo, widget: string, label: 图标地址, required: false }
               - { name: bg, widget: string, label: 底色, required: false }
               - { name: letter, widget: string, label: 首字, required: false }
+
+  # ===== 知识点 =====
+  - name: knowledge-page
+    label: 知识点
+    files:
+      - name: knowledge
+        label: 知识点卡片
+        file: content/page/knowledge.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: Slug, name: slug, widget: string }
+          - { label: 描述, name: description, widget: text, required: false }
+          - label: 卡片
+            name: cards
+            widget: list
+            required: false
+            fields:
+              - { name: title, widget: string, label: 正面问题 / 名词 }
+              - { name: answer, widget: text, label: 背面解释 }
+              - { name: tags, widget: list, label: 标签, required: false, field: { name: tag, widget: string } }
+              - { name: date, widget: string, label: 日期, required: false }
+          - { label: 页面正文, name: body, widget: markdown, required: false }
