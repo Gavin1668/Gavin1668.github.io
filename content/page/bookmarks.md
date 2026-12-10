@@ -12,6 +12,37 @@ menu:
     weight: 7
     params:
       icon: bookmarks
+recent:
+  - name: "开源榜"
+    desc: "中文开源项目发现与选型：热门、飙升、主题榜与项目对比"
+    url: "https://kaiyuanbang.cn/zh-cn/"
+    logo: "https://kaiyuanbang.cn/assets/img/favicon.ico"
+    bg: "#0ea5e9"
+    letter: "开"
+  - name: "AI-1号站"
+    desc: "免费大模型 API 额度、GPU 与 AI 工具福利聚合"
+    url: "https://aibotone.com/compute/#free-downloads"
+    logo: "https://aibotone.com/ai1-logo.png"
+    bg: "#7c3aed"
+    letter: "A"
+  - name: "齿轮标准"
+    desc: "各国齿轮设计制造相关标准下载"
+    url: "https://gearschool.cn/h-col-109.html"
+    logo: "https://gearschool.cn/favicon.ico"
+    bg: "#0b5394"
+    letter: "齿"
+  - name: "吴鹏 Peter Wu"
+    desc: "独立开发者，帮海外买家在中国找货找厂，也讲建站出海。"
+    url: "https://www.iampeterwu.com/"
+    logo: "https://www.iampeterwu.com/favicon.ico"
+    bg: "#0f4c5c"
+    letter: "吴"
+  - name: "炫猿 iLinks"
+    desc: "个人导航与知识便签工作台"
+    url: "https://xydh.fun/"
+    logo: "https://xydh.fun/favicon.ico"
+    bg: "#0ea5e9"
+    letter: "炫"
 blogs:
   - name: 陈少文
     desc: 个人博客，技术与日常随想。
