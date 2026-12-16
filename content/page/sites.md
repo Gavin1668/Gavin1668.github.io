@@ -21,6 +21,10 @@ site_items:
     kind: "个人站"
     desc: "职场手册：查公司底细、看合同陷阱、速查劳动法、算个税和到手工资、记工资账。单文件，断网也能用。"
     released: "2026.12.16"
+  - name: "37token.cn/s/xiaofeng"
+    url: "https://37token.cn/s/xiaofeng"
+    kind: "商业站"
+    desc: "稳登CC 的推荐分站：Claude 电脑客户端、AI 创意市场，投稿网页作品可按销量拿授权收益。"
 ---
 
 一百个格子，一格一格填。已经上线的亮着，没开工的先占着位。
