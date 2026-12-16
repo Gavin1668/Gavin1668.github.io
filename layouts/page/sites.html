@@ -28,6 +28,12 @@
 .st-kind.personal{color:var(--accent-text,#9a6700);background:var(--accent-soft,#faf3e0);}
 .st-kind.biz{color:var(--green,#3a5a40);background:var(--green-soft,#e8efe9);}
 .st-dom{font-size:16px;font-weight:800;line-height:1.35;margin:0 0 7px;word-break:break-all;}
+.st-id{display:flex;align-items:center;gap:10px;margin:0 0 7px;}
+.st-id .st-dom{margin:0;flex:1;min-width:0;}
+.st-logo{position:relative;flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line,#e5e7eb);background:var(--accent-soft,#faf3e0);color:var(--accent-text,#9a6700);font-family:var(--mono);font-size:15px;font-weight:800;line-height:1;user-select:none;box-sizing:border-box;}
+.st-logo.biz{background:var(--green-soft,#e8efe9);color:var(--green,#3a5a40);}
+.st-logo b{font-weight:800;}
+.st-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:var(--card,#fff);}
 .st-card.blank .st-dom{font-size:14px;font-weight:600;color:var(--sub,#6b7280);}
 .st-desc{font-size:12.5px;line-height:1.6;color:var(--sub,#6b7280);margin:0 0 13px;flex:1;}
 .st-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 0;border-radius:10px;border:1px solid var(--line,#e5e7eb);font-size:12.5px;font-weight:700;color:var(--ink,#1a1a2e);text-decoration:none;transition:.18s;}
@@ -71,7 +77,13 @@
         <span class="st-no">{{ printf "#%03d" (add $i 1) }}</span>
         {{ if eq $e.kind "商业站" }}<span class="st-kind biz">{{ $e.kind }}</span>{{ else }}<span class="st-kind personal">{{ $e.kind }}</span>{{ end }}
       </div>
-      <h3 class="st-dom">{{ $e.name }}</h3>
+      {{ $segs := split $e.name "/" }}
+      {{ $tail := index $segs (sub (len $segs) 1) }}
+      {{ $ini := upper (substr $tail 0 1) }}
+      <div class="st-id">
+        <span class="st-logo{{ if eq $e.kind "商业站" }} biz{{ end }}"><b>{{ $ini }}</b>{{ with $e.icon }}<img src="{{ . }}" alt="" loading="lazy" onerror="this.style.display='none'">{{ end }}</span>
+        <h3 class="st-dom">{{ $e.name }}</h3>
+      </div>
       <p class="st-desc">{{ $e.desc }}</p>
       <a class="st-btn" href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">访问网站 ↗</a>
       <div class="st-foot">{{ with $e.released }}Released on {{ . }}{{ else }}Online{{ end }}</div>
