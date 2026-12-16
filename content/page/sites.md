@@ -26,6 +26,18 @@ site_items:
     url: "https://37token.cn/s/xiaofeng"
     kind: "商业站"
     desc: "稳登CC 的推荐分站：Claude 电脑客户端、AI 创意市场，投稿网页作品可按销量拿授权收益。"
+  - name: "gavin1668.github.io/nomad-opc"
+    url: "https://gavin1668.github.io/nomad-opc/"
+    kind: "个人站"
+    desc: "远程工作、数字游民、一人公司三条路的资料站：平台费率和收款坑、11 个签证项目横向对比、主体选择与税负、2026 政策时间线。每条都标了出处。"
+    released: "2026.12.16"
+    icon: "/img/nomad.svg"
+  - name: "gavin1668.github.io/skills-library"
+    url: "https://gavin1668.github.io/skills-library/"
+    kind: "个人站"
+    desc: "我收的 AI Skills 索引：21 个仓库按 8 类分好，能搜能筛，标星数也标来源；“自己收录”的那几条单独标绿色。"
+    released: "2026.12.16"
+    icon: "/img/skills.svg"
 ---
 
 一百个格子，一格一格填。已经上线的亮着，没开工的先占着位。
