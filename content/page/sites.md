@@ -35,7 +35,7 @@ site_items:
   - name: "gavin1668.github.io/skills-library"
     url: "https://gavin1668.github.io/skills-library/"
     kind: "个人站"
-    desc: "我收的 AI Skills 索引：21 个仓库按 8 类分好，能搜能筛，标星数也标来源；“自己收录”的那几条单独标绿色。"
+    desc: "我收的 AI Skills 索引：22 个仓库按 8 类分好，能搜能筛，标星数与来源；还带本机台账——132 个技能里 74 个能对上仓库，剩下的自己写的，能按“已装/未装”筛。"
     released: "2026.12.16"
     icon: "/img/skills.svg"
 ---
