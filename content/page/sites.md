@@ -16,6 +16,7 @@ site_items:
     kind: "个人站"
     desc: "这个博客本身。技术笔记、日报、资源收录和书签都挂在这。"
     released: "2026.08.05"
+    icon: "/img/favicon.svg"
   - name: "gavin1668.github.io/workplace-handbook"
     url: "https://gavin1668.github.io/workplace-handbook/"
     kind: "个人站"
