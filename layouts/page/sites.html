@@ -20,13 +20,16 @@
 .st-card{display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:15px 17px 0;transition:transform .2s,box-shadow .2s,border-color .2s;}
 .st-card.live:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.08);border-color:var(--accent,#e0a526);}
 .st-card.blank{border-style:dashed;background:transparent;}
+.st-card.draft{background:transparent;border-style:dashed;}
+.st-card.draft:hover{transform:none;box-shadow:none;border-color:var(--line,#e5e7eb);}
 .st-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
 .st-no{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--bg,#f5f5fa);background:var(--ink,#1a1a2e);padding:2px 7px;border-radius:6px;}
 .blog-v4.dark .st-no{color:var(--accent-ink,#1a1a2e);background:var(--accent,#f0b233);}
-.st-card.blank .st-no{opacity:.3;}
+.st-card.blank .st-no,.st-card.draft .st-no{opacity:.3;}
 .st-kind{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.04em;}
 .st-kind.personal{color:var(--accent-text,#9a6700);background:var(--accent-soft,#faf3e0);}
 .st-kind.biz{color:var(--green,#3a5a40);background:var(--green-soft,#e8efe9);}
+.st-kind.draft{color:var(--sub,#6b7280);background:var(--line,#e5e7eb);}
 .st-dom{font-size:16px;font-weight:800;line-height:1.35;margin:0 0 7px;overflow-wrap:anywhere;word-break:normal;}
 .st-id{display:flex;align-items:center;gap:10px;margin:0 0 7px;}
 .st-id .st-dom{margin:0;flex:1;min-width:0;}
@@ -35,9 +38,12 @@
 .st-logo b{font-weight:800;}
 .st-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:var(--card,#fff);}
 .st-card.blank .st-dom{font-size:14px;font-weight:600;color:var(--sub,#6b7280);}
+.st-card.draft .st-dom{color:var(--sub,#6b7280);}
 .st-desc{font-size:12.5px;line-height:1.6;color:var(--sub,#6b7280);margin:0 0 13px;flex:1;}
 .st-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 0;border-radius:10px;border:1px solid var(--line,#e5e7eb);font-size:12.5px;font-weight:700;color:var(--ink,#1a1a2e);text-decoration:none;transition:.18s;}
 .st-btn:hover{background:var(--accent,#e0a526);border-color:var(--accent,#e0a526);color:var(--accent-ink,#1a1a2e);}
+.st-btn.off{color:#9ca3af;border-style:dashed;cursor:default;}
+.st-btn.off:hover{background:transparent;border-color:var(--line,#e5e7eb);color:#9ca3af;}
 .st-foot{margin-top:13px;padding:9px 0;border-top:1px solid var(--line,#e5e7eb);text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#9ca3af;text-transform:uppercase;}
 .st-card.blank .st-foot{border-top-color:transparent;color:var(--line,#e5e7eb);}
 @media(max-width:900px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
@@ -52,15 +58,18 @@
   </div>
 
   {{ $items := .Params.site_items }}
-  {{ $live := len $items }}
+  {{ $occupied := len $items }}
   {{ $total := .Params.sites_total | default 100 }}
+  {{ $draftN := 0 }}
+  {{ range $items }}{{ if .private }}{{ $draftN = add $draftN 1 }}{{ end }}{{ end }}
+  {{ $liveN := sub $occupied $draftN }}
   {{ $pct := 0 }}
-  {{ if and (gt $total 0) (gt $live 0) }}{{ $pct = div (mul $live 100) $total }}{{ end }}
+  {{ if and (gt $total 0) (gt $liveN 0) }}{{ $pct = div (mul $liveN 100) $total }}{{ end }}
 
   <div class="st-lead">
     <div class="st-lead-txt">{{ .Content }}</div>
     <div class="st-prog">
-      <b>{{ $live }}</b><em>/ {{ $total }} 已上线</em>
+      <b>{{ $liveN }}</b><em>/ {{ $total }} 已上线{{ if gt $draftN 0 }} · {{ $draftN }} 格草稿{{ end }}</em>
       <span class="bar"><i style="width:{{ $pct }}%"></i></span>
     </div>
   </div>
@@ -72,10 +81,10 @@
 
   <div class="st-grid" id="stGrid">
     {{ range $i, $e := $items }}
-    <article class="st-card live" data-k="{{ lower $e.name }} {{ lower $e.desc }} {{ lower $e.kind }}">
+    <article class="st-card {{ if $e.private }}draft{{ else }}live{{ end }}" data-k="{{ lower $e.name }} {{ lower $e.desc }} {{ lower $e.kind }}">
       <div class="st-top">
         <span class="st-no">{{ printf "#%03d" (add $i 1) }}</span>
-        {{ if eq $e.kind "商业站" }}<span class="st-kind biz">{{ $e.kind }}</span>{{ else }}<span class="st-kind personal">{{ $e.kind }}</span>{{ end }}
+        {{ if $e.private }}<span class="st-kind draft">未公开</span>{{ else if eq $e.kind "商业站" }}<span class="st-kind biz">{{ $e.kind }}</span>{{ else }}<span class="st-kind personal">{{ $e.kind }}</span>{{ end }}
       </div>
       {{ $segs := split $e.name "/" }}
       {{ $tail := index $segs (sub (len $segs) 1) }}
@@ -85,12 +94,16 @@
         <h3 class="st-dom">{{ $e.name }}</h3>
       </div>
       <p class="st-desc">{{ $e.desc }}</p>
+      {{ if $e.private }}
+      <span class="st-btn off">草稿中 · 暂不公开</span>
+      {{ else }}
       <a class="st-btn" href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">访问网站 ↗</a>
-      <div class="st-foot">{{ with $e.released }}Released on {{ . }}{{ else }}Online{{ end }}</div>
+      {{ end }}
+      <div class="st-foot">{{ with $e.released }}Released on {{ . }}{{ else }}{{ if $e.private }}Draft{{ else }}Online{{ end }}{{ end }}</div>
     </article>
     {{ end }}
-    {{ if lt $live $total }}
-    {{ range seq (add $live 1) $total }}
+    {{ if lt $occupied $total }}
+    {{ range seq (add $occupied 1) $total }}
     <article class="st-card blank">
       <div class="st-top"><span class="st-no">{{ printf "#%03d" (int .) }}</span></div>
       <h3 class="st-dom">更多作品开发中…</h3>
