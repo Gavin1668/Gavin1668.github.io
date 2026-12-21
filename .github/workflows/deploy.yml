@@ -35,10 +35,10 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: bash scripts/fetch_sources.sh
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 将抓到的信息源渲染成 content/daily/YYYY-MM-DD.md。
-      # 缺失这一步会导致 data 天天新、日报页面却停在旧日期。
+      # 将信息源渲染成 content/daily/YYYY-MM-DD.md。
+      # 缺这一步会导致 data 天天新、日报页面却停在旧日期。
       - name: Generate daily post
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
