@@ -1,0 +1,25 @@
+{{ define "body-class" }}blog-v4{{ end }}
+
+{{ define "main" }}
+{{ partial "blog/header.html" . }}
+
+<div class="blog-page">
+  <section class="blog-section blog-wrap" style="padding:88px 0 96px;text-align:center;min-height:48vh;">
+    <div class="blog-eyebrow">404 · NOT FOUND</div>
+    <h1 style="font-size:40px;line-height:1.2;margin:18px 0 14px;">这个页面走丢了</h1>
+    <p style="max-width:520px;margin:0 auto 30px;line-height:1.8;opacity:.72;">
+      地址可能敲错了，或者这篇文章的链接被我改过。下面几个入口应该能带你回去。
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <a class="btn btn-primary" href="{{ "/" | relURL }}">回首页</a>
+      <a class="btn btn-outline" href="{{ "/archives/" | relURL }}">全部文章</a>
+      <a class="btn btn-outline" href="{{ "/tools/" | relURL }}">自研工具</a>
+    </div>
+  </section>
+</div>
+
+{{ partial "blog/footer.html" . }}
+{{ end }}
+
+{{ define "left-sidebar" }}{{ end }}
+{{ define "right-sidebar" }}{{ end }}
