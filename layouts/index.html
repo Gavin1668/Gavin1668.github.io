@@ -5,6 +5,9 @@
 {{- $notHidden := where .Site.RegularPages "Params.hidden" "!=" true -}}
 {{- $filtered := ($posts | intersect $notHidden).ByDate.Reverse -}}
 {{- $dailies := (where .Site.RegularPages "Type" "daily").ByDate.Reverse -}}
+{{- $toolsPage := .Site.GetPage "/page/tools" -}}
+{{- $tools := slice -}}
+{{- with $toolsPage -}}{{- with .Params.tools -}}{{- $tools = . -}}{{- end -}}{{- end -}}
 {{- $days := 0 -}}
 {{- with $filtered -}}
   {{- $first := index (last 1 .) 0 -}}
@@ -25,7 +28,7 @@
         <div class="blog-stats">
           <div class="blog-stat"><div class="n">{{ len $filtered }}</div><div class="l">篇文章</div></div>
           <div class="blog-stat"><div class="n">{{ len $dailies }}</div><div class="l">期日报</div></div>
-          <div class="blog-stat"><div class="n">4</div><div class="l">个工具</div></div>
+          <div class="blog-stat"><div class="n">{{ len $tools }}</div><div class="l">个工具</div></div>
           <div class="blog-stat"><div class="n">{{ $days }}</div><div class="l">天运营</div></div>
         </div>
         <div class="blog-ctas">
@@ -138,42 +141,20 @@
     </div>
     <p class="section-desc">把日常工程计算和重复动作，做成打开就能用的网页工具。</p>
 
+    <style>
+      /* 6 个工具排 3×2 更均衡；窄屏回落到 2 列 */
+      .blog-v4 #tools .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+      @media(max-width:900px){.blog-v4 #tools .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    </style>
     <div class="tool-grid">
-      <a class="tool-card" href="{{ "/tools/gear-mirror-angle.html" | relURL }}">
-        <div class="tool-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </div>
-        <h3>齿轮镜像角计算器</h3>
-        <p>输入齿数、模数、压力角与变位系数，自动计算渐开线镜像平面角度。</p>
+      {{ range $tools }}
+      <a class="tool-card" href="{{ if .external }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <div class="tool-icon"><span style="font-size:22px;line-height:1;">{{ .icon }}</span></div>
+        <h3>{{ .name }}</h3>
+        <p>{{ .desc }}</p>
         <span class="tool-go">打开工具 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-
-      <a class="tool-card" href="{{ "/tools/birthday-milestone.html" | relURL }}">
-        <div class="tool-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
-        </div>
-        <h3>生日 · 天数 · 里程碑</h3>
-        <p>公历 / 农历输入，计算累计天数、生日倒计时与纪念日清单。</p>
-        <span class="tool-go">打开工具 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="tool-card" href="{{ "/tools/dimensional-chain-calculator.html" | relURL }}">
-        <div class="tool-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-        </div>
-        <h3>国标 5847 尺寸链计算器</h3>
-        <p>按 GB/T 5847 口径完成极值法与统计法计算，快速做公差校核。</p>
-        <span class="tool-go">打开工具 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="tool-card" href="{{ "/tools/#wallpaper" | relURL }}">
-        <div class="tool-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <h3>截图拼贴壁纸工坊</h3>
-        <p>多图拼贴、自由布局、圆角间距与背景模糊，一键导出高清壁纸。</p>
-        <span class="tool-go">打开工具 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+      {{ end }}
     </div>
   </section>
 
