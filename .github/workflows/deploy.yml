@@ -66,7 +66,11 @@ jobs:
             [ -f "$f" ] || continue
             convert "$f" -resize 1200x -strip -interlace Plane -quality 82 -define jpeg:extent=95kb "$f"
           done
-          ls -lh static/img/*.jpg
+          # 头像也是首屏资源，PNG 原图 296KB，压到 45KB 左右
+          if [ -f static/img/avatar.png ]; then
+            convert static/img/avatar.png -resize 320x320 -strip -colors 128 -define png:compression-level=9 static/img/avatar.png
+          fi
+          ls -lh static/img/*.jpg static/img/avatar.png
 
       - name: Build
         run: hugo --minify --gc
