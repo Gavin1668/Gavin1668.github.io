@@ -37,6 +37,22 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
+      # 将抓到的信息源渲染成 content/daily/YYYY-MM-DD.md。
+      # 缺失这一步会导致 data 天天新、日报页面却停在旧日期。
+      - name: Generate daily post
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/gen_daily.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/daily
+          if git diff --cached --quiet; then
+            echo "no new daily post"
+          else
+            git commit -m "chore: daily post $(date +%F)"
+            git push
+          fi
+
       - name: Clone theme (shallow)
         run: git clone --depth 1 https://github.com/Gavin1668/hugo-theme-stack.git themes/hugo-theme-stack
 
