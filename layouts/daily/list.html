@@ -13,30 +13,142 @@
     </div>
     <p class="section-desc">{{ with .Params.description }}{{ . }}{{ else }}每天 08:00 自动汇总的天气、金价与热点{{ end }}</p>
 
-    {{- $paginator := .Paginate (.Pages.ByDate.Reverse) 20 -}}
-    <div class="daily-index-grid">
-      {{ range $paginator.Pages }}
-      {{ $dtitle := .Title | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} " "" }}
-      {{ $ddesc := .Params.description | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} [^：:]+[：:]\\s*" "" }}
-      <a class="daily-card" href="{{ .RelPermalink }}">
-        <div class="daily-date">
-          <b>{{ .Date.Format "01-02" }}</b>
-          <span>{{ .Date.Format "2006" }}</span>
-        </div>
-        <div class="daily-body">
-          <h3 class="daily-title">{{ $dtitle }}</h3>
-          <p class="daily-desc">{{ if $ddesc }}{{ $ddesc | truncate 120 }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
-        </div>
-        <span class="daily-arrow">→</span>
-      </a>
-      {{ end }}
+    {{- /* 全量索引：114 期只分页没法查，这里把日期/标题/摘要吐成 JSON 供客户端检索 */ -}}
+    {{- $items := slice -}}
+    {{- range .Pages.ByDate.Reverse -}}
+      {{- $t := .Title | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} " "" -}}
+      {{- $d := .Params.description | default "" -}}
+      {{- $d = $d | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} [^：:]+[：:]\\s*" "" -}}
+      {{- $items = $items | append (dict "d" (.Date.Format "2006-01-02") "t" $t "s" ($d | truncate 120) "u" .RelPermalink) -}}
+    {{- end -}}
+
+    <div class="daily-search">
+      <input class="daily-search-input" id="dailySearch" type="text" autocomplete="off"
+             placeholder="搜 {{ len .Pages }} 期日报：关键词或日期，如 少数派 / 12-04 / 鸿蒙"
+             aria-label="搜索日报">
+      <button class="daily-search-clear" id="dailySearchClear" type="button" aria-label="清空搜索" hidden>&times;</button>
     </div>
 
-    {{ partial "pagination.html" . }}
+    <div class="daily-search-meta" id="dailySearchMeta" hidden></div>
+    <div class="daily-search-results" id="dailySearchResults" hidden></div>
+
+    <div id="dailyBrowse">
+      {{- $paginator := .Paginate (.Pages.ByDate.Reverse) 20 -}}
+      <div class="daily-index-grid">
+        {{ range $paginator.Pages }}
+        {{ $dtitle := .Title | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} " "" }}
+        {{ $ddesc := .Params.description | replaceRE "^[0-9]{4}-[0-9]{2}-[0-9]{2} [^：:]+[：:]\\s*" "" }}
+        <a class="daily-card" href="{{ .RelPermalink }}">
+          <div class="daily-date">
+            <b>{{ .Date.Format "01-02" }}</b>
+            <span>{{ .Date.Format "2006" }}</span>
+          </div>
+          <div class="daily-body">
+            <h3 class="daily-title">{{ $dtitle }}</h3>
+            <p class="daily-desc">{{ if $ddesc }}{{ $ddesc | truncate 120 }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+          </div>
+          <span class="daily-arrow">→</span>
+        </a>
+        {{ end }}
+      </div>
+
+      {{ partial "pagination.html" . }}
+    </div>
   </section>
 </div>
 
 {{ partial "blog/footer.html" . }}
+
+<script type="application/json" id="dailyIndex">{{ $items | jsonify | safeJS }}</script>
+<style>
+.daily-search{position:relative;margin:18px 0 8px;max-width:560px;}
+.daily-search-input{width:100%;box-sizing:border-box;padding:12px 40px 12px 14px;border:1px solid var(--line,#e5e7eb);border-radius:10px;font-size:15px;background:#fff;color:inherit;outline:none;}
+.daily-search-input::-webkit-search-cancel-button{display:none;}
+.daily-search-input:focus{border-color:#E8500E;box-shadow:0 0 0 3px rgba(232,80,14,.12);}
+.daily-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:rgba(0,0,0,.06);color:inherit;font-size:16px;line-height:1;cursor:pointer;}
+.daily-search-meta{font-size:13px;opacity:.65;margin:6px 0 14px;}
+.daily-search-results{display:flex;flex-direction:column;gap:2px;margin-bottom:28px;}
+.daily-hit{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid transparent;}
+.daily-hit:hover{border-color:var(--line,#e5e7eb);background:rgba(232,80,14,.04);}
+.daily-hit-d{font-size:12px;letter-spacing:.04em;opacity:.55;font-variant-numeric:tabular-nums;}
+.daily-hit-t{font-size:16px;font-weight:600;margin:2px 0 4px;}
+.daily-hit-s{font-size:13px;line-height:1.7;opacity:.7;}
+.daily-hit mark{background:rgba(232,80,14,.18);color:inherit;border-radius:3px;padding:0 2px;}
+.daily-empty{padding:28px 0;opacity:.6;font-size:14px;}
+</style>
+<script>
+(function () {
+  var raw = document.getElementById('dailyIndex');
+  var input = document.getElementById('dailySearch');
+  var clearBtn = document.getElementById('dailySearchClear');
+  var meta = document.getElementById('dailySearchMeta');
+  var results = document.getElementById('dailySearchResults');
+  var browse = document.getElementById('dailyBrowse');
+  if (!raw || !input || !browse) return;
+
+  var data = [];
+  try { data = JSON.parse(raw.textContent || '[]'); } catch (e) { return; }
+  var LIMIT = 60;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function mark(text, q) {
+    if (!q) return esc(text);
+    var i = text.toLowerCase().indexOf(q);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+
+  function render(q) {
+    if (!q) {
+      browse.hidden = false;
+      results.hidden = true;
+      meta.hidden = true;
+      results.innerHTML = '';
+      return;
+    }
+    var hits = data.filter(function (it) {
+      var hay = (it.d + ' ' + it.t + ' ' + it.s).toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+    browse.hidden = true;
+    results.hidden = false;
+    meta.hidden = false;
+    meta.textContent = hits.length ? ('命中 ' + hits.length + ' 期' + (hits.length > LIMIT ? '，显示前 ' + LIMIT + ' 期' : '')) : '';
+    if (!hits.length) {
+      results.innerHTML = '<div class="daily-empty">没有匹配的日报。试试更短的关键词，或直接输日期，例如 12-04。</div>';
+      return;
+    }
+    results.innerHTML = hits.slice(0, LIMIT).map(function (it) {
+      return '<a class="daily-hit" href="' + it.u + '">'
+        + '<div class="daily-hit-d">' + esc(it.d) + '</div>'
+        + '<div class="daily-hit-t">' + mark(it.t, q) + '</div>'
+        + '<div class="daily-hit-s">' + mark(it.s || '', q) + '</div>'
+        + '</a>';
+    }).join('');
+  }
+
+  var timer = null;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    clearBtn.hidden = !q;
+    clearTimeout(timer);
+    timer = setTimeout(function () { render(q); }, 120);
+  });
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    clearBtn.hidden = true;
+    render('');
+    input.focus();
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; clearBtn.hidden = true; render(''); }
+  });
+})();
+</script>
 {{ end }}
 
 {{ define "left-sidebar" }}{{ end }}
