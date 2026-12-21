@@ -57,21 +57,28 @@
     <p class="section-desc">AI 工作方法、机械设计、建站记录与生活随笔。</p>
 
     <div class="filter-row">
+      {{- /* 标签按文章实际分类生成：先走既定顺序，再补后面新增的分类，避免硬编码漏掉新分类 */ -}}
+      {{- $catOrder := slice "AI 工具" "机械" "电气" "英语" "随笔" "建站" -}}
+      {{- $cats := slice -}}
+      {{- range $filtered -}}{{- range .Params.categories -}}{{- $cats = $cats | append . -}}{{- end -}}{{- end -}}
+      {{- $cats = $cats | uniq -}}
       <div class="blog-tabs" id="blogTabs">
         <button class="blog-tab on" type="button" data-cat="">全部</button>
-        <button class="blog-tab" type="button" data-cat="AI 工具">AI 工具</button>
-        <button class="blog-tab" type="button" data-cat="机械">机械</button>
-        <button class="blog-tab" type="button" data-cat="随笔">随笔</button>
-        <button class="blog-tab" type="button" data-cat="建站">建站</button>
+        {{ range $catOrder }}{{ if in $cats . }}<button class="blog-tab" type="button" data-cat="{{ . }}">{{ . }}</button>{{ end }}{{ end }}
+        {{ range $cats }}{{ if not (in $catOrder .) }}<button class="blog-tab" type="button" data-cat="{{ . }}">{{ . }}</button>{{ end }}{{ end }}
       </div>
     </div>
 
     <div class="post-grid" id="postGrid">
       {{ range first 8 $filtered }}
       {{- $cat := "" -}}
-      {{- with .Params.categories -}}{{- if gt (len .) 0 -}}{{- $cat = index . 0 -}}{{- end -}}{{- end -}}
+      {{- $cats := "" -}}
+      {{- with .Params.categories -}}
+        {{- if gt (len .) 0 -}}{{- $cat = index . 0 -}}{{- end -}}
+        {{- $cats = delimit . "|" -}}
+      {{- end -}}
       {{- $title := .Title -}}
-      <a class="post-card" href="{{ .RelPermalink }}" data-cat="{{ $cat }}">
+      <a class="post-card" href="{{ .RelPermalink }}" data-cat="{{ $cat }}" data-cats="{{ $cats }}">
         <div class="post-cover">
           {{ with .Params.image }}
             <img src="{{ . | relURL }}" alt="{{ $title }}" loading="lazy">
@@ -187,13 +194,13 @@
         <a class="btn btn-outline" href="https://github.com/Gavin1668" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
-      {{ if .Site.Params.giscus.repoID }}
+      {{ if .Site.Params.comments.giscus.repoID }}
       <div class="giscus" style="margin-top:28px;"></div>
       <script src="https://giscus.app/client.js"
-        data-repo="{{ .Site.Params.giscus.repo }}"
-        data-repo-id="{{ .Site.Params.giscus.repoID }}"
-        data-category="{{ .Site.Params.giscus.category }}"
-        data-category-id="{{ .Site.Params.giscus.categoryID }}"
+        data-repo="{{ .Site.Params.comments.giscus.repo }}"
+        data-repo-id="{{ .Site.Params.comments.giscus.repoID }}"
+        data-category="{{ .Site.Params.comments.giscus.category }}"
+        data-category-id="{{ .Site.Params.comments.giscus.categoryID }}"
         data-mapping="pathname"
         data-strict="0"
         data-reactions-enabled="1"
@@ -227,7 +234,8 @@
       var cat = tab.getAttribute('data-cat') || '';
       cards.forEach(function (card) {
         var isMore = card.classList.contains('post-card--more');
-        var show = cat ? (card.getAttribute('data-cat') === cat && !isMore) : true;
+        var cats = (card.getAttribute('data-cats') || card.getAttribute('data-cat') || '').split('|');
+        var show = cat ? (cats.indexOf(cat) > -1 && !isMore) : true;
         card.style.display = show ? '' : 'none';
       });
     });
