@@ -31,3 +31,7 @@
   });
 })();
 </script>
+{{- /* 登录 / 注册入口：全站共用，配置在 static/js/auth-config.js，留空时只显示说明 */ -}}
+<link rel="stylesheet" href="{{ "/css/auth.css" | relURL }}">
+<script src="{{ "/js/auth-config.js" | relURL }}" defer></script>
+<script src="{{ "/js/auth.js" | relURL }}" defer></script>
