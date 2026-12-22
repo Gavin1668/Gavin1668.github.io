@@ -57,6 +57,7 @@ body.dark .bfq-tab.on{background:#2a2e3d;color:#e4e6ef;box-shadow:none}
 .bfq-err.on{display:block}
 body.dark .bfq-err{color:#ff9b90}
 .bfq-err--wide{margin-top:12px}
+.bfq-err.on.is-note{background:rgba(128,128,128,.13);color:inherit;opacity:.85}
 
 .bfq-hint{margin:10px 0 0;font-size:12px;opacity:.6;line-height:1.6}
 
