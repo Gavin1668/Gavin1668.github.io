@@ -127,8 +127,8 @@
   var MODAL_ID = 'bfqAuthModal';
 
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>\"]/g, function (m) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[m];
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
     });
   }
 
@@ -170,7 +170,7 @@
       '<li>去 supabase.com 建一个免费项目</li>' +
       '<li>Project Settings → API 里复制 Project URL 和 anon public key，填进 <code>static/js/auth-config.js</code></li>' +
       '</ol>' +
-      '<p class="dim">手机号、微信、支付宝要短信通道和企业资质，不是填个 key 能解决的，放在下面单独说明。</p>' +
+      '<p class="dim">手机号要接短信通道，不是填个 key 能解决的，放在下面单独说明。</p>' +
       '</div>';
 
     return '' +
@@ -205,8 +205,6 @@
       '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>' +
       '用 GitHub 登录</button>' +
       '<button class="bfq-way" type="button" data-act="phone">手机号<span>需短信通道</span></button>' +
-      '<button class="bfq-way" type="button" data-act="wechat">微信<span>需企业资质</span></button>' +
-      '<button class="bfq-way" type="button" data-act="alipay">支付宝<span>需企业资质</span></button>' +
       '</div>' +
       '<div class="bfq-err bfq-err--wide" role="alert"></div>' +
       '</div>';
@@ -382,9 +380,7 @@
   }
 
   var WAYS = {
-    phone: '手机号登录要接一条短信通道：Supabase 只认 Twilio / MessageBird / Vonage，国内号大约 4-5 分钱一条，还得用外币卡；换成阿里云短信就要自己写一个云函数去对接，实名和模板报备也跑不掉。想上就在配置里加 sms 通道，我再把这块补上。',
-    wechat: '微信的网站登录走微信开放平台「网站应用」，要企业营业执照 + 300 元/年认证费，个人开发者签不下来。真要做得先有公司主体。',
-    alipay: '支付宝的登录产品只对企业开放签约，个人只能申请当面付。跟微信一样，卡在资质上，不是写代码能绕过的。'
+    phone: '手机号登录要接一条短信通道：Supabase 只认 Twilio / MessageBird / Vonage，国内号大约 4-5 分钱一条，还得用外币卡；换成阿里云短信就要自己写一个云函数去对接，实名和模板报备也跑不掉。想上就在配置里加 sms 通道，我再把这块补上。'
   };
 
   function bindModal(m) {
