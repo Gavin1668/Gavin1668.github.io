@@ -206,7 +206,7 @@
       '用 GitHub 登录</button>' +
       '<button class="bfq-way" type="button" data-act="phone">手机号<span>需短信通道</span></button>' +
       '</div>' +
-      '<div class="bfq-err bfq-err--wide" role="alert"></div>' +
+      '<div class="bfq-err bfq-err--wide is-note" role="status"></div>' +
       '</div>';
   }
 
@@ -250,6 +250,7 @@
       p.hidden = p.dataset.pane !== tab;
     });
     setErr(m, '');
+    m.querySelectorAll('.bfq-err').forEach(function (b) { b.classList.remove('on'); b.textContent = ''; });
   }
 
   function setErr(root, msg, wide) {
@@ -258,6 +259,9 @@
     if (!box) return;
     box.textContent = msg || '';
     box.classList.toggle('on', !!msg);
+    if (msg && typeof box.scrollIntoView === 'function') {
+      try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
   }
 
   function setBusy(root, on, txt) {
@@ -308,7 +312,7 @@
   /* ---------- 各动作 ---------- */
   function needConfig(root) {
     if (READY) return false;
-    setErr(root, '身份服务还没配，填好 auth-config.js 里的两个值才能登录', true);
+    setErr(root, '身份服务还没配，填好 auth-config.js 里的两个值才能登录');
     return true;
   }
 
@@ -374,7 +378,7 @@
   }
 
   function doGithub(root) {
-    if (!READY) return setErr(root, '身份服务还没配，GitHub 登录暂时连不上', true);
+    if (!READY) return setErr(root, '身份服务还没配，GitHub 登录暂时连不上');
     var back = location.origin + location.pathname;
     location.href = BASE + '/auth/v1/authorize?provider=github&redirect_to=' + encodeURIComponent(back);
   }
@@ -402,6 +406,7 @@
       if (a === 'to-register') return switchTab(m, 'register');
       if (a === 'github') return doGithub(m);
       if (WAYS[a]) {
+        m.querySelectorAll('.bfq-pane .bfq-err').forEach(function (b) { b.classList.remove('on'); b.textContent = ''; });
         setErr(m, WAYS[a], true);
         return;
       }
