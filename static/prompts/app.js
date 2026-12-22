@@ -13,7 +13,7 @@
   var toastEl = document.getElementById('toast');
 
   if (!I || !I.items) {
-    grid.innerHTML = '<p class="empty">数据没有加载出来，刷新一下试试；如果一直这样，可能是构建时的抓取步骤失败了。</p>';
+    grid.innerHTML = '<p class="empty">数据没有加载出来，刷新一下试试；如果一直这样，可能是构建时的抽取步骤失败了。</p>';
     return;
   }
 
@@ -87,8 +87,10 @@
   function cardHTML(it) {
     var tags = (it.g || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
       (it.s || []).slice(0, 2).map(function (t) { return '<span class="tag s">' + esc(t) + '</span>'; }).join('');
-    var src = it.u
-      ? '<a class="ghost" href="' + esc(it.u) + '" target="_blank" rel="noopener nofollow">原帖' +
+    // 原帖只接受 http(s)：上游数据是别人开的 PR，别让 javascript: 之类的链接漏进来
+    var safeUrl = /^https?:\/\//i.test(String(it.u || '')) ? it.u : '';
+    var src = safeUrl
+      ? '<a class="ghost" href="' + esc(safeUrl) + '" target="_blank" rel="noopener nofollow">原帖' +
         (it.b ? ' ' + esc(it.b) : '') + '</a>'
       : '<span class="ghost">无原帖</span>';
     return '<article class="card" data-i="' + it.i + '" data-c="' + it.c + '">' +
@@ -245,6 +247,7 @@
         render();
       });
     } else {
+      scopeBtn.textContent = '搜正文';
       render();
     }
   });
