@@ -13,7 +13,7 @@
   var toastEl = document.getElementById('toast');
 
   if (!I || !I.items) {
-    grid.innerHTML = '<p class="empty">数据没有加载出来，刷新一下试试；如果一直这样，可能是构建时的抽取步骤失败了。</p>';
+    grid.innerHTML = '<p class="empty">数据没有加载出来，刷新一下试试；如果一直这样，可能是构建时的抓取步骤失败了。</p>';
     return;
   }
 
