@@ -40,10 +40,12 @@ a{color:inherit;text-decoration:none}
 .nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
 .nav-brand .dot{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-size:14px;color:var(--accent-ink);font-weight:900}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nav-links a,.nav-links button{padding:10px 13px;border-radius:10px;color:var(--sub);font-size:14px;
+.nav-links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;justify-content:flex-end}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a,.nav-links button{padding:10px 11px;border-radius:10px;color:var(--sub);font-size:13.5px;white-space:nowrap;
   font-weight:500;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;cursor:pointer;font-family:inherit}
 .nav-links a:hover,.nav-links button:hover{background:var(--amber-soft);color:var(--ink)}
+.nav-links a.on{background:var(--amber-soft);color:var(--ink);font-weight:700}
 
 main{max-width:1240px;margin:0 auto;padding:40px 24px 80px}
 .hero h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.25}
@@ -107,9 +109,14 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   color:var(--paper);padding:10px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;
   transition:all .22s;z-index:200}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:900px){
+  /* 窄屏：内容从左侧开始，避免 flex-end + overflow 把最左边几项裁成不可滚动的死角 */
+  .nav-links{justify-content:flex-start}
+  .nav-links a,.nav-links button{padding:10px 8px;font-size:13px}
+}
 @media (max-width:640px){
   main{padding:28px 16px 60px}
-  .nav-inner{padding:0 14px}
+  .nav-inner{padding:0 14px;gap:8px}
   .grid{grid-template-columns:1fr}
 }
 </style>
@@ -118,11 +125,19 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 <header class="site-header">
   <div class="nav-inner">
     <a class="nav-brand" href="/"><span class="dot">G</span>Gavin</a>
-    <nav class="nav-links">
-      <a href="/">博客</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/archives/">文章</a>
+      <a href="/daily/">日报</a>
       <a href="/works.html">作品集</a>
+      <a href="/tools/">工具</a>
+      <a href="/repos/">资源</a>
       <a href="/sites/">百站</a>
-      <button id="themeBtn" type="button" aria-label="切换深浅色">◐ 主题</button>
+      <a href="/english/">英语</a>
+      <a href="/knowledge/">知识点</a>
+      <a href="/prompts/" class="on" aria-current="page">提示词库</a>
+      <a href="/about/">关于</a>
+      <button id="themeBtn" type="button" aria-label="切换深浅色">◐</button>
     </nav>
   </div>
 </header>
@@ -160,10 +175,21 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   <div class="foot-inner">
     <p>提示词原文版权归各条案例的原作者，仓库代码与数据以 MIT 协议发布；本页仅做中文分类、检索与阅读整理，不转载成图。</p>
     <p>数据由 GitHub Actions 在构建时抓取并生成，页面零依赖、零第三方脚本。最近一次构建：<span id="stamp">—</span></p>
+    <p><a href="/">博客首页</a> · <a href="/works.html">作品集</a> · <a href="/knowledge/">知识点</a> · <a href="/sites/">百站</a> · <a href="https://github.com/freestylefly/awesome-gpt-image-2" target="_blank" rel="noopener">上游数据源</a></p>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 窄屏导航可横滚：把当前栏目滚到中间，免得一进来看不到自己在哪 */
+(function(){
+  var box = document.querySelector('.nav-links');
+  var on = box && box.querySelector('a.on');
+  if (!box || !on || box.scrollWidth <= box.clientWidth) return;
+  box.scrollLeft = Math.max(0, on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2);
+})();
+</script>
 
 <script src="data/index.js"></script>
 <script src="app.js"></script>
