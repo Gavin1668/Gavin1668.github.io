@@ -63,7 +63,7 @@ body.dark .bfq-err{color:#ff9b90}
 .bfq-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:12px;opacity:.5}
 .bfq-or::before,.bfq-or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.3}
 
-.bfq-oauth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bfq-oauth{display:grid;grid-template-columns:1fr;gap:8px}
 .bfq-gh{grid-column:1/-1;min-height:44px;border:0;border-radius:10px;background:#24292e;color:#fff;
   font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;
   justify-content:center;gap:8px}
