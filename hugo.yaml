@@ -166,6 +166,12 @@ menu:
       weight: 9
       params:
         icon: archive
+    - identifier: prompts
+      name: 提示词库
+      url: /prompts/
+      weight: 10
+      params:
+        icon: tag
 
   social:
     - identifier: github
