@@ -1,11 +1,10 @@
-/* 身份服务配置：填这两个值，登录就通了。留空时页面只显示说明，不会假装能登录。
-   1. 去 https://supabase.com 建一个项目（免费）
-   2. Project Settings → API 里复制 Project URL 和 anon public key
-   3. 粘到下面两行，推到 main 分支，等 Actions 跑完
-   4. 在 Supabase → Authentication → Providers 里打开 Email；要 GitHub 登录就把 GitHub OAuth App 的
-      Client ID / Secret 填进 GitHub provider，回调地址填 https://<你的域名>/ 和 https://<项目>.supabase.co/auth/v1/callback */
+/* 身份服务配置：接的是这个博客以前用的 Supabase 项目（GitHub 和邮箱登录都已开）
+   supabaseUrl / supabaseAnonKey 本来就是设计给浏览器公开用的，写在这里不涉密；
+   真正不能外泄的是 service_role key 和数据库密码，别往仓库里放。
+   Supabase 后台要核对一处：Authentication → URL Configuration 的 Redirect URLs
+   里要有 https://www.bfqut.cn/**，否则 GitHub 跳回来会被拦。 */
 window.BFQ_AUTH = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://ubayfumncfhsthhamweb.supabase.co",
+  supabaseAnonKey: "sb_publishable_1F1LOUY4IVLKijabTgYZmQ_XHMsMFNF",
   siteName: "Gavin"
 };
