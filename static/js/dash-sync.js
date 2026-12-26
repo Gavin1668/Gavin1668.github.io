@@ -1,4 +1,4 @@
-/* 个人工作台 · 云端同步：书签 / 倒计时 / 默认搜索引擎
+/* 个人工作台 · 云端同步：书签 / 倒计时 / 默认搜索引擎 / 背景与布局偏好
    只在这个页面有 .dashboard-page 时才干活；没登录就完全退回本机存储，不弹任何东西。
    依赖：/js/auth-config.js（Supabase 地址与 publishable key）、/js/auth.js（登录状态）。
    表结构：supabase/dash_settings.sql —— 一人一行 JSON，RLS 只许本人读写。
@@ -13,7 +13,7 @@
   var KEY = CFG.supabaseAnonKey || '';
   var STORE = 'bfq-auth-session';
   var TABLE = 'dash_settings';
-  var V = 1;
+  var V = 2;
 
   var page = document.querySelector('.dashboard-page');
   if (!page || !BASE || !KEY) return;
@@ -114,6 +114,7 @@
     try { o.bm = JSON.parse(localStorage.getItem('dashBmGroups') || 'null'); } catch (e) {}
     try { o.cd = JSON.parse(localStorage.getItem('dashCds') || 'null'); } catch (e) {}
     o.se = localStorage.getItem('dashSe') || '';
+    try { o.pref = JSON.parse(localStorage.getItem('dashPrefs') || 'null'); } catch (e) {}
     return o;
   }
 
@@ -132,6 +133,10 @@
         localStorage.setItem('dashSe', d.se);
         var sel = q('dashEngine');
         if (sel) sel.value = d.se;
+      }
+      if (d.pref) {
+        localStorage.setItem('dashPrefs', JSON.stringify(d.pref));
+        try { document.dispatchEvent(new CustomEvent('dashprefschanged')); } catch (e) {}
       }
     } catch (e) {}
     repaint();
@@ -195,7 +200,7 @@
       var patched = function (k, v) {
         orig.call(this, k, v);
         if (applying) return;
-        if (k === 'dashBmGroups' || k === 'dashCds' || k === 'dashSe') {
+        if (k === 'dashBmGroups' || k === 'dashCds' || k === 'dashSe' || k === 'dashPrefs') {
           try { orig.call(this, 'dashDirty', '1'); } catch (e) {}
           queue();
         }
