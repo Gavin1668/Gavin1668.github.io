@@ -95,3 +95,19 @@ body.dark .bfq-err{color:#ff9b90}
   .bfq-auth-box{max-width:none;max-height:calc(100vh - 12px);border-radius:16px 16px 0 0;
     padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
 }
+
+/* 头像下拉菜单：我的工作台 / 退出 */
+.blog-actions{position:relative}
+.bfq-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:212px;max-width:min(86vw,300px);padding:6px;
+  background:#fff;color:#1a1a2e;border:1px solid rgba(128,128,128,.18);border-radius:14px;
+  box-shadow:0 16px 40px rgba(0,0,0,.16);z-index:1000;text-align:left;font-size:13.5px;line-height:1.5}
+body.dark .bfq-menu{background:#1a1d28;color:#e4e6ef;border-color:#2a2e3d;box-shadow:0 16px 44px rgba(0,0,0,.55)}
+.bfq-menu-head{padding:8px 10px 9px;border-bottom:1px solid rgba(128,128,128,.16);margin-bottom:4px}
+.bfq-menu-head b{display:block;font-size:14px;font-weight:700;word-break:break-all}
+.bfq-menu-head span{display:block;font-size:12px;opacity:.6;word-break:break-all}
+.bfq-menu-item{display:flex;align-items:center;width:100%;box-sizing:border-box;min-height:40px;padding:0 10px;
+  border:0;border-radius:9px;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.bfq-menu-item:hover{background:rgba(128,128,128,.12)}
+.bfq-menu-item:focus-visible{outline:2px solid #e0a526;outline-offset:1px}
+.bfq-menu-item.is-danger{color:#b4231a}
+body.dark .bfq-menu-item.is-danger{color:#ff9b90}
