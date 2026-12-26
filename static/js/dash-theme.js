@@ -90,12 +90,59 @@
     '.dashboard-page .bm-tab:hover .del-group{opacity:.75}',
     '.dashboard-page .bm-tab .del-group:hover{opacity:1;color:#e5534b!important}',
 
+    /* ---------- 外观卡里的入口按钮：站里没写样式，浏览器默认灰底在深色下发白 ---------- */
+    '.dashboard-page .dash-card .dwall-entry{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;box-sizing:border-box!important;gap:8px;padding:10px 12px!important;margin:2px 0!important;background:var(--dt-field)!important;border:1px solid var(--dt-field-bd)!important;border-radius:12px!important;color:var(--dt-ink)!important;font-size:13px!important;font-family:inherit!important;text-align:left!important;cursor:pointer}',
+    '.dashboard-page .dash-card .dwall-entry:hover{background:var(--dt-hover)!important}',
+
     /* ---------- 收一下站里固定的紫，日历/天气/AI 按钮统一到中性强调色 ---------- */
-    '.dashboard-page .dash-card button[style*="#667eea"],.dashboard-page .dash-card .btn-primary{background:#3b82f6!important}'
+    '.dashboard-page .dash-card button[style*="#667eea"],.dashboard-page .dash-card .btn-primary{background:#3b82f6!important}',
+
+    /* ---------- 拿不到 favicon 时的首字母兜底 ---------- */
+    '.dashboard-page #dashBmGrid .bm-item .favicon .dt-letter{font-size:20px;font-weight:600;color:var(--dt-muted);line-height:1}',
   ].join('\n');
 
   var s = document.createElement('style');
   s.id = 'dashThemeCss';
   s.textContent = css;
   document.head.appendChild(s);
+
+  /* ---------- favicon 拿不到时补一个首字母，避免出现空瓦片 ---------- */
+  function fixIcons() {
+    var items = document.querySelectorAll('#dashBmGrid .bm-item');
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var fav = it.querySelector('.favicon');
+      if (!fav) continue;
+      var img = fav.querySelector('img');
+      if (img && !img.getAttribute('data-dt-bound')) {
+        img.setAttribute('data-dt-bound', '1');
+        img.addEventListener('error', function () { fixIcons(); });
+      }
+      var broken = !img || (img.complete && img.naturalWidth === 0);
+      if (broken) {
+        if (img) img.style.display = 'none';
+        if (!fav.querySelector('.dt-letter')) {
+          var a = it.querySelector('a');
+          var txt = ((a && a.textContent) || it.textContent || '').trim();
+          var sp = document.createElement('span');
+          sp.className = 'dt-letter';
+          sp.textContent = txt ? txt.charAt(0).toUpperCase() : '·';
+          fav.appendChild(sp);
+        }
+      }
+    }
+  }
+  function hookIcons() {
+    fixIcons();
+    var grid = document.getElementById('dashBmGrid');
+    if (!grid || grid.getAttribute('data-dt-obs')) return;
+    grid.setAttribute('data-dt-obs', '1');
+    var t = null;
+    new MutationObserver(function () {
+      clearTimeout(t);
+      t = setTimeout(fixIcons, 120);
+    }).observe(grid, { childList: true, subtree: true });
+  }
+  hookIcons();
+  window.addEventListener('load', hookIcons);
 })();
