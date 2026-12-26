@@ -132,6 +132,59 @@
     });
   }
 
+  /* ---------- 主题同步：存在 Supabase Auth 的 user_metadata 里，不用建表 ---------- */
+  var THEME_KEY = 'blogtheme';
+
+  function isLoggedIn() { return !!(session && session.access_token); }
+
+  function readTheme() {
+    return (document.body && document.body.classList.contains('dark')) ? 'dark' : 'light';
+  }
+
+  function applyTheme(t) {
+    if (t !== 'dark' && t !== 'light') return;
+    if (document.body) document.body.classList.toggle('dark', t === 'dark');
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+
+  function themeFromUser(u) {
+    var m = u && u.user_metadata;
+    return (m && (m.theme === 'dark' || m.theme === 'light')) ? m.theme : null;
+  }
+
+  function pushTheme(t) {
+    if (!isLoggedIn()) return;
+    var meta = (session.user && session.user.user_metadata) || {};
+    if (meta.theme === t) return;
+    var merged = {}, k;
+    for (k in meta) if (Object.prototype.hasOwnProperty.call(meta, k)) merged[k] = meta[k];
+    merged.theme = t;
+    withFreshToken().then(function (tok) {
+      return api('/auth/v1/user', { method: 'PUT', token: tok, body: { data: merged } });
+    }).then(function (u) {
+      if (!u || !session) return;
+      session.user = u;
+      saveSession(session);
+      dispatch();
+    }).catch(function () { /* 存不上不打断浏览 */ });
+  }
+
+  var lastTheme = null;
+  function watchTheme() {
+    if (!document.body || !window.MutationObserver) return;
+    lastTheme = readTheme();
+    new MutationObserver(function () {
+      var t = readTheme();
+      if (t === lastTheme) return;
+      lastTheme = t;
+      pushTheme(t);
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function dispatch() {
+    try { document.dispatchEvent(new CustomEvent('bfqauthchange')); } catch (e) {}
+  }
+
   function label() {
     if (session && (session.user || session.access_token)) {
       var u = session.user || {};
@@ -154,8 +207,10 @@
     b.setAttribute('aria-label', st.authed ? '账号：' + st.who : '登录或注册');
     b.title = st.authed ? st.who + '（点击管理）' : '登录 / 注册';
     b.textContent = st.text;
-    b.addEventListener('click', function () {
-      if (st.authed) openPanel();
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (document.body.classList.contains('bfqAuthBusy')) return;
+      if (st.authed) openMenu(b);
       else openModal('login');
     });
     host.insertBefore(b, host.firstChild);
@@ -279,24 +334,51 @@
     return el ? el.value.trim() : '';
   }
 
-  /* ---------- 登录后的小面板 ---------- */
-  function openPanel() {
-    var m = ensureModal();
+  /* ---------- 登录后的下拉菜单：我的工作台 / 退出 ---------- */
+  var MENU_ID = 'bfqAuthMenu';
+
+  function closeMenu() {
+    var mm = document.getElementById(MENU_ID);
+    if (mm && mm.parentNode) mm.parentNode.removeChild(mm);
+    document.removeEventListener('click', onDocClick, true);
+    document.removeEventListener('keydown', onMenuKey, true);
+  }
+
+  function onDocClick(e) {
+    var mm = document.getElementById(MENU_ID);
+    if (!mm) return;
+    if (mm.contains(e.target)) return;
+    var en = document.getElementById(ENTRY_ID);
+    if (en && (en === e.target || en.contains(e.target))) return;
+    closeMenu();
+  }
+
+  function onMenuKey(e) { if (e.key === 'Escape') closeMenu(); }
+
+  function openMenu(btn) {
+    if (document.getElementById(MENU_ID)) { closeMenu(); return; }
     var u = session.user || {};
-    var name = (u.user_metadata && (u.user_metadata.user_name || u.user_metadata.full_name)) || u.email || '已登录';
-    var email = u.email || '';
-    m.hidden = false;
-    document.documentElement.classList.add('bfq-auth-lock');
-    m.querySelector('.bfq-auth-box').innerHTML =
-      '<button class="bfq-auth-x" type="button" data-close="1" aria-label="关闭">×</button>' +
-      '<div class="bfq-panel">' +
-      '<div class="bfq-avatar">' + esc(String(name).charAt(0).toUpperCase()) + '</div>' +
-      '<b>' + esc(name) + '</b>' +
-      (email ? '<span class="dim">' + esc(email) + '</span>' : '') +
-      '<button class="bfq-submit" type="button" data-act="logout">退出登录</button>' +
-      '<p class="bfq-hint">退出后本机不再保留登录凭证。</p>' +
-      '</div>';
-    m.querySelector('[data-act="logout"]').addEventListener('click', doLogout);
+    var meta = u.user_metadata || {};
+    var name = meta.user_name || meta.full_name || u.email || '已登录';
+    var mail = u.email || '';
+    var host = btn.parentNode;
+    if (host && window.getComputedStyle && window.getComputedStyle(host).position === 'static') {
+      host.style.position = 'relative';
+    }
+    var mm = document.createElement('div');
+    mm.id = MENU_ID;
+    mm.className = 'bfq-menu';
+    mm.setAttribute('role', 'menu');
+    mm.innerHTML =
+      '<div class="bfq-menu-head"><b>' + esc(name) + '</b>' + (mail ? '<span>' + esc(mail) + '</span>' : '') + '</div>' +
+      '<a class="bfq-menu-item" role="menuitem" href="/dashboard/">我的工作台</a>' +
+      '<button class="bfq-menu-item is-danger" role="menuitem" type="button" data-act="logout">退出登录</button>';
+    host.appendChild(mm);
+    mm.querySelector('[data-act="logout"]').addEventListener('click', doLogout);
+    setTimeout(function () {
+      document.addEventListener('click', onDocClick, true);
+      document.addEventListener('keydown', onMenuKey, true);
+    }, 0);
   }
 
   function doLogout() {
@@ -305,7 +387,9 @@
     }).catch(function () { /* token 已经废了也照样退出 */ }).then(function () {
       saveSession(null);
       closeModal();
+      closeMenu();
       mountEntry();
+      dispatch();
     });
   }
 
@@ -333,6 +417,7 @@
         setBusy(root, false);
         closeModal();
         mountEntry();
+        dispatch();
       })
       .catch(function (e) {
         setBusy(root, false);
@@ -355,7 +440,7 @@
         setBusy(root, false);
         if (d && d.access_token) {
           saveSession(normalize(d));
-          return refreshUser().then(function () { closeModal(); mountEntry(); });
+          return refreshUser().then(function () { closeModal(); mountEntry(); dispatch(); });
         }
         var box = root.querySelector('.bfq-pane[data-pane="register"]');
         box.querySelector('.bfq-hint').textContent = '注册成功，去 ' + email + ' 收确认邮件，点链接回来就能登录。';
@@ -425,6 +510,7 @@
       return api('/auth/v1/user', { token: t });
     }).then(function (u) {
       if (session && u) { session.user = u; saveSession(session); }
+      if (u) { var th = themeFromUser(u); if (th) applyTheme(th); }
       return u;
     }).catch(function () { return null; });
   }
@@ -434,17 +520,29 @@
     session = loadSession();
     if (absorbHash()) session = loadSession();
     mountEntry();
-    if (session) refreshUser().then(mountEntry);
+    watchTheme();
+    if (session) refreshUser().then(function () { mountEntry(); dispatch(); });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') { closeModal(); closeMenu(); }
     });
     window.addEventListener('storage', function (e) {
       if (e.key !== STORE) return;
       session = loadSession();
       mountEntry();
+      dispatch();
     });
   }
+
+  /* ---------- 给页面（工作台等）用的接口 ---------- */
+  window.BFQAuth = {
+    isLoggedIn: isLoggedIn,
+    getUser: function () { return (session && session.user) ? session.user : null; },
+    openLogin: function (tab) { openModal(tab || 'login'); },
+    getTheme: readTheme,
+    setTheme: function (t) { applyTheme(t); },
+    logout: doLogout
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
