@@ -1,4 +1,4 @@
-/* 个人工作台 · 上档（Dock 栏 / 图标风格 / 图标分页 / 热搜 / 笔记 / 待办）
+/* 个人工作台 · 上档（Dock 栏 / 图标风格 / 图标分页 / 热搜 / 云笔记 / 待办）
    全部纯前端，不新增后端；数据存 localStorage：
      dashHub   {ico,gap,rad,names,per,dock[]}
      dashNotes 字符串
@@ -37,6 +37,9 @@
     try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {}
   }
 
+  /* 云端拉到新数据后，让卡片按新值重画 */
+  var noteReloadFn = null, todoReloadFn = null;
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
@@ -58,15 +61,18 @@
     var s = document.createElement('style');
     s.id = 'hubStyle';
     s.textContent = [
+      /* 图标风格 */
       '.dashboard-page .bm-item .favicon{width:var(--hub-ico,56px) !important;height:var(--hub-ico,56px) !important;border-radius:var(--hub-rad,16px) !important;display:flex;align-items:center;justify-content:center}',
       '.dashboard-page .bm-item .favicon img{width:62% !important;height:62% !important;object-fit:contain}',
       '.dashboard-page #dashBmGrid{gap:var(--hub-gap,10px) !important}',
       '.dashboard-page .bm-item a{font-size:var(--hub-fs,12px) !important}',
       '.dashboard-page.hub-noname .bm-item a{font-size:0 !important}',
+      /* 分页 */
       '.hub-pager{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:12px;opacity:.8}',
       '.hub-pager button{border:0;background:transparent;color:inherit;cursor:pointer;padding:2px 6px;border-radius:6px;opacity:.7}',
       '.hub-pager button.on{background:rgba(59,130,246,.16);opacity:1;color:#2b6cb0}',
       'body.dark .hub-pager button.on{color:#8ab4f8}',
+      /* Dock */
       '#dashDock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:295;padding:7px 10px;border-radius:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.06);max-width:min(92vw,720px)}',
       'body.dark #dashDock{background:rgba(22,25,32,.72);border-color:rgba(255,255,255,.08)}',
       '#dashDock.over{outline:2px dashed #3b82f6;outline-offset:2px}',
@@ -77,7 +83,8 @@
       '#dashDock .hub-dock-x{position:absolute;top:-5px;right:-5px;width:16px;height:16px;line-height:15px;text-align:center;border-radius:50%;background:#e5534b;color:#fff;font-size:11px;opacity:0;transition:opacity .12s;font-style:normal}',
       '#dashDock .hub-dock-item:hover .hub-dock-x{opacity:1}',
       '#dashDock .hub-dock-tip{font-size:11px;opacity:.55;white-space:nowrap}',
-      '.hub-hot{margin:0;padding:0;list-style:none}',
+      /* 卡片内容 */
+      '.hub-hot{margin:0;padding:0;list-style:none;counter-reset:h}',
       '.hub-hot li{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:13px;line-height:1.4}',
       '.hub-hot li b{flex:none;width:16px;text-align:right;font-weight:600;opacity:.5;font-size:12px}',
       '.hub-hot li:nth-child(-n+3) b{color:#e5534b;opacity:.95}',
@@ -98,6 +105,7 @@
       '.hub-todo li.done span{opacity:.45;text-decoration:line-through}',
       '.hub-todo li em{font-style:normal;cursor:pointer;opacity:.35;font-size:14px}',
       '.hub-todo li em:hover{opacity:.9;color:#e5534b}',
+      /* 设置面板 */
       '.hub-mask{position:fixed;inset:0;z-index:410;background:rgba(8,10,18,.5);display:flex;align-items:center;justify-content:center;padding:16px}',
       '.hub-box{width:100%;max-width:460px;border-radius:16px;background:#fff;color:#1a1a2e;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}',
       'body.dark .hub-box{background:#171a21;color:#e6e8ee}',
@@ -115,7 +123,13 @@
       'body.dark .hub-box .hub-foot{border-color:rgba(255,255,255,.08)}',
       '.hub-box .hub-foot button{border:1px solid rgba(0,0,0,.12);border-radius:9px;background:transparent;color:inherit;font:inherit;font-size:12px;padding:7px 14px;cursor:pointer}',
       'body.dark .hub-box .hub-foot button{border-color:rgba(255,255,255,.16)}',
-      '.hub-box .hub-foot .primary{background:#3b82f6;border-color:#3b82f6;color:#fff}'
+      '.hub-box .hub-foot .primary{background:#3b82f6;border-color:#3b82f6;color:#fff}',
+      /* 触屏长按菜单 */
+      '.hub-tmenu{position:fixed;z-index:9999;min-width:158px;padding:6px;border-radius:12px;background:var(--card,#fff);color:var(--ink,#222);border:1px solid var(--line,rgba(128,128,128,.22));box-shadow:0 12px 34px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:2px}',
+      '.hub-tmenu button{border:0;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.2;text-align:left;padding:10px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}',
+      '.hub-tmenu button:active{background:rgba(128,128,128,.16)}',
+      '.hub-tmenu button.danger{color:#d24b4b}',
+      '.hub-tmenu .hub-tmenu-h{padding:4px 10px 6px;font-size:11px;opacity:.55;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -212,6 +226,7 @@
       return '<a class="hub-dock-item" draggable="true" data-i="' + i + '" href="' + esc(d.u) + '" target="_blank" rel="noopener" title="' + esc(d.n) + '" style="background-image:url(' + esc(ic) + ')">' +
         '<i class="hub-dock-x" data-del="' + i + '">×</i></a>';
     }).join('');
+    bindDockTouch();
   }
 
   function ensureDock() {
@@ -236,6 +251,7 @@
       try { d = JSON.parse(raw); } catch (err) { return; }
       if (!d || !d.u) return;
       if (d.idx !== undefined && st.dock[d.idx]) {
+        /* Dock 内部拖动：按落点换位 */
         var moved = st.dock.splice(d.idx, 1)[0];
         st.dock.push(moved);
       } else {
@@ -269,7 +285,8 @@
   }
 
   function makeDraggableSources() {
-    bmItems().forEach(function (it) {
+    var items = bmItems();
+    items.forEach(function (it) {
       var a = it.querySelector('a');
       if (!a || a.getAttribute('data-hub-drag')) return;
       a.setAttribute('data-hub-drag', '1');
@@ -356,6 +373,14 @@
     ta.value = saved;
     nEl.textContent = saved.length + ' 字';
     stEl.textContent = saved ? '已载入' : '—';
+    noteReloadFn = function () {
+      var v = '';
+      try { v = localStorage.getItem(KN) || ''; } catch (e) {}
+      if (ta.value === v) return;
+      ta.value = v;
+      nEl.textContent = v.length + ' 字';
+      stEl.textContent = v ? '已从账号载入' : '—';
+    };
     var t = null;
     ta.addEventListener('input', function () {
       nEl.textContent = ta.value.length + ' 字';
@@ -421,6 +446,13 @@
       var i = Number(cb.getAttribute('data-t'));
       if (list[i]) { list[i].done = cb.checked; save(); render(); }
     });
+
+    todoReloadFn = function () {
+      var next = loadTodos();
+      if (JSON.stringify(next) === JSON.stringify(list)) return;
+      list = next;
+      render();
+    };
 
     render();
   }
@@ -511,6 +543,187 @@
     else cardEl.appendChild(b);
   }
 
+  /* ---------- 触屏：长按出菜单（手机上没有 HTML5 拖拽） ---------- */
+  var menuEl = null;
+
+  function closeMenu() {
+    if (menuEl && menuEl.parentNode) menuEl.parentNode.removeChild(menuEl);
+    menuEl = null;
+  }
+
+  function openMenu(x, y, title, items) {
+    closeMenu();
+    var m = document.createElement('div');
+    m.className = 'hub-tmenu';
+    m.innerHTML = (title ? '<div class="hub-tmenu-h">' + esc(title) + '</div>' : '') +
+      items.map(function (it, i) {
+        return '<button type="button" data-mi="' + i + '"' + (it.danger ? ' class="danger"' : '') + '>' + esc(it.t) + '</button>';
+      }).join('');
+    document.body.appendChild(m);
+    var w = m.offsetWidth || 160, h = m.offsetHeight || items.length * 42 + 16;
+    m.style.left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8)) + 'px';
+    m.style.top = Math.max(8, Math.min(y - h - 12, window.innerHeight - h - 8)) + 'px';
+    menuEl = m;
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-mi]') : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var it = items[Number(b.getAttribute('data-mi'))];
+      closeMenu();
+      if (it && it.fn) it.fn();
+    }, true);
+  }
+
+  document.addEventListener('touchstart', function (e) {
+    if (menuEl && !menuEl.contains(e.target)) closeMenu();
+  }, { capture: true, passive: true });
+  window.addEventListener('resize', closeMenu);
+
+  function longPress(el, handler) {
+    if (!el || el.__hubLP) return;
+    el.__hubLP = true;
+    var t = null, sx = 0, sy = 0, fired = false;
+
+    function cancel() { if (t) { clearTimeout(t); t = null; } }
+
+    el.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length > 1) return;
+      var p = e.touches[0];
+      sx = p.clientX; sy = p.clientY; fired = false;
+      cancel();
+      t = setTimeout(function () {
+        fired = true;
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
+        handler(sx, sy);
+      }, 460);
+    }, { passive: true });
+
+    el.addEventListener('touchmove', function (e) {
+      var p = e.touches[0];
+      if (Math.abs(p.clientX - sx) > 12 || Math.abs(p.clientY - sy) > 12) cancel();
+    }, { passive: true });
+
+    el.addEventListener('touchend', function (e) {
+      cancel();
+      if (fired) { e.preventDefault(); fired = false; }
+    });
+    el.addEventListener('touchcancel', cancel);
+
+    /* 桌面端右键出同一个菜单，方便在电脑上先试 */
+    el.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      handler(e.clientX, e.clientY);
+    });
+  }
+
+  function inDock(url) {
+    return st.dock.some(function (d) { return d.u === url; });
+  }
+
+  function bindBmTouch() {
+    bmItems().forEach(function (it) {
+      var a = it.querySelector('a');
+      if (!a || !a.getAttribute('href')) return;
+      longPress(a, function (x, y) {
+        var url = a.getAttribute('href');
+        var name = (a.getAttribute('title') || a.textContent || '').trim();
+        var has = inDock(url);
+        var items = [
+          { t: has ? '从 Dock 栏移除' : '加到 Dock 栏', danger: has, fn: function () {
+            if (inDock(url)) st.dock = st.dock.filter(function (d) { return d.u !== url; });
+            else st.dock.push({ n: name || hostOf(url), u: url, i: iconOf(url) });
+            saveHub();
+            renderDock();
+          } },
+          { t: '打开', fn: function () { window.open(url, '_blank', 'noopener'); } }
+        ];
+        openMenu(x, y, name || url, items);
+      });
+    });
+  }
+
+  function bindDockTouch() {
+    var dock = document.getElementById('dashDock');
+    if (!dock) return;
+    Array.prototype.forEach.call(dock.querySelectorAll('.hub-dock-item'), function (a) {
+      longPress(a, function (x, y) {
+        var i = Number(a.getAttribute('data-i'));
+        var d = st.dock[i];
+        if (!d) return;
+        openMenu(x, y, d.n || d.u, [
+          { t: '往左挪一位', fn: function () { swap(i, i - 1); } },
+          { t: '往右挪一位', fn: function () { swap(i, i + 1); } },
+          { t: '从 Dock 栏移除', danger: true, fn: function () { st.dock.splice(i, 1); saveHub(); renderDock(); } }
+        ]);
+      });
+    });
+  }
+
+  function swap(a, b) {
+    if (b < 0 || b >= st.dock.length) return;
+    var t = st.dock[a];
+    st.dock[a] = st.dock[b];
+    st.dock[b] = t;
+    saveHub();
+    renderDock();
+  }
+
+  function bindCardTouch() {
+    Array.prototype.forEach.call(document.querySelectorAll('.dash-card'), function (c) {
+      var h = c.querySelector('h3');
+      if (!h) return;
+      longPress(h, function (x, y) {
+        var id = c.getAttribute('data-id');
+        var title = (h.textContent || '').replace(/[×✕]/g, '').trim();
+        openMenu(x, y, title, [
+          { t: '往前挪一张', fn: function () { moveCard(id, -1); } },
+          { t: '往后挪一张', fn: function () { moveCard(id, 1); } },
+          { t: '隐藏这张卡片', danger: true, fn: function () {
+            var b = c.querySelector('.close-btn');
+            if (b) b.click(); else c.style.display = 'none';
+          } }
+        ]);
+      });
+    });
+  }
+
+  function moveCard(id, dir) {
+    if (typeof window.dashMoveCard === 'function') { window.dashMoveCard(id, dir); return; }
+    var c = document.querySelector('.dash-card[data-id="' + id + '"]');
+    var p = c && c.parentElement;
+    if (!p) return;
+    if (dir < 0 && c.previousElementSibling) p.insertBefore(c, c.previousElementSibling);
+    else if (dir > 0 && c.nextElementSibling) p.insertBefore(c.nextElementSibling, c);
+    else return;
+    saveCardOrder(p);
+  }
+
+  /* 顺序还是存 dashPrefs.order，只是改成"按当前 DOM 记一遍" */
+  function saveCardOrder(grid) {
+    var ids = Array.prototype.map.call(grid.querySelectorAll('.dash-card'), function (x) {
+      return x.getAttribute('data-id');
+    });
+    var prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem('dashPrefs') || '{}') || {}; } catch (e) { prefs = {}; }
+    prefs.order = ids;
+    try { localStorage.setItem('dashPrefs', JSON.stringify(prefs)); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('dashprefschanged')); } catch (e) {}
+  }
+
+  /* ---------- 云端拉到数据后重画 ---------- */
+  function reloadAll() {
+    st = loadHub();
+    applyStyle();
+    renderDock();
+    applyPaging();
+    bindDockTouch();
+    if (noteReloadFn) noteReloadFn();
+    if (todoReloadFn) todoReloadFn();
+  }
+
+  window.hubReload = reloadAll;
+
   /* ---------- 启动 ---------- */
   injectCss();
   applyStyle();
@@ -519,14 +732,30 @@
   hookRender();
   makeDraggableSources();
   applyPaging();
+  bindBmTouch();
+  bindDockTouch();
+  bindCardTouch();
   entryButton();
-  setTimeout(function () { makeDraggableSources(); applyPaging(); entryButton(); }, 600);
-  setTimeout(function () { makeDraggableSources(); applyPaging(); entryButton(); }, 2000);
 
-  new MutationObserver(function () {
+  function boot2() {
     makeDraggableSources();
+    applyPaging();
+    bindBmTouch();
+    bindDockTouch();
+    bindCardTouch();
     entryButton();
-  }).observe(document.body, { childList: true, subtree: true });
+  }
+  setTimeout(boot2, 600);
+  setTimeout(boot2, 2000);
+
+  var ro = new MutationObserver(function () {
+    makeDraggableSources();
+    bindBmTouch();
+    entryButton();
+  });
+  ro.observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener('dashcloudloaded', reloadAll);
 
   window.hubOpenSettings = openSettings;
 })();
