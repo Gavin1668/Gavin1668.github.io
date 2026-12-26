@@ -27,7 +27,7 @@
     '  --dt-ink:#e6e8ef;--dt-muted:#9aa3b6;--dt-faint:#7d8698;',
     '  --dt-card:#1b1f2b;--dt-card-bd:rgba(255,255,255,.075);',
     '  --dt-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -22px rgba(0,0,0,.9);',
-    '  --dt-tile:rgba(255,255,255,.07);--dt-tile-bd:rgba(255,255,255,.1);',
+    '  --dt-tile:rgba(255,255,255,.1);--dt-tile-bd:rgba(255,255,255,.12);',
     '  --dt-chip:rgba(255,255,255,.06);--dt-chip-on:rgba(255,255,255,.12);--dt-chip-on-bd:rgba(255,255,255,.14);',
     '  --dt-field:rgba(255,255,255,.05);--dt-field-bd:rgba(255,255,255,.12);',
     '  --dt-hover:rgba(255,255,255,.07);',
@@ -78,6 +78,17 @@
     'body.dark.dwall-on #dwallLayer{filter:brightness(.82) saturate(.92)}',
     'body.dark.dwall-on .dash-card{background:rgba(27,31,43,.9)!important}',
     'body:not(.dark).dwall-on .dash-card{background:rgba(255,255,255,.9)!important}',
+
+    /* ---------- 选中态：不要金黄，统一成蓝 ---------- */
+    '.dashboard-page .th-opt.on{background:rgba(59,130,246,.12)!important;border-color:#3b82f6!important;color:#1d4ed8!important}',
+    'body.dark .dashboard-page .th-opt.on{background:rgba(96,165,250,.18)!important;border-color:#60a5fa!important;color:#c7ddff!important}',
+    '.dashboard-page .th-opt.on::after{color:#3b82f6}',
+    'body.dark .dashboard-page .th-opt.on::after{color:#60a5fa}',
+
+    /* ---------- 分组标签的删除叉：默认藏起来，hover 才露 ---------- */
+    '.dashboard-page .bm-tab .del-group{opacity:0;transition:opacity .12s;margin-left:4px;font-size:13px;color:var(--dt-faint)!important}',
+    '.dashboard-page .bm-tab:hover .del-group{opacity:.75}',
+    '.dashboard-page .bm-tab .del-group:hover{opacity:1;color:#e5534b!important}',
 
     /* ---------- 收一下站里固定的紫，日历/天气/AI 按钮统一到中性强调色 ---------- */
     '.dashboard-page .dash-card button[style*="#667eea"],.dashboard-page .dash-card .btn-primary{background:#3b82f6!important}'
