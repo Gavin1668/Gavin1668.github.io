@@ -94,6 +94,21 @@
     '.dashboard-page .dash-card .dwall-entry{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;box-sizing:border-box!important;gap:8px;padding:10px 12px!important;margin:2px 0!important;background:var(--dt-field)!important;border:1px solid var(--dt-field-bd)!important;border-radius:12px!important;color:var(--dt-ink)!important;font-size:13px!important;font-family:inherit!important;text-align:left!important;cursor:pointer}',
     '.dashboard-page .dash-card .dwall-entry:hover{background:var(--dt-hover)!important}',
 
+    /* ---------- 「背景与布局」面板（.dpro-*）：原来写死深色，浅色下是深色弹窗 ---------- */
+    '.dpro-mask{background:rgba(15,17,23,.32)!important}',
+    'body.dark .dpro-mask{background:rgba(4,6,12,.62)!important}',
+    '.dpro-box{background:var(--dt-card)!important;color:var(--dt-ink)!important;border:1px solid var(--dt-card-bd)!important;border-radius:18px!important;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)!important}',
+    '.dpro-head b{color:var(--dt-ink)!important}',
+    '.dpro-x{color:var(--dt-muted)!important}',
+    '.dpro-x:hover{background:var(--dt-hover)!important;color:var(--dt-ink)!important}',
+    '.dpro-sec h5{color:var(--dt-muted)!important;font-weight:600!important}',
+    '.dpro-thumb{border-radius:10px!important;border:1px solid var(--dt-tile-bd)!important}',
+    '.dpro-btn{background:#3b82f6!important;color:#fff!important;border:1px solid transparent!important;border-radius:10px!important}',
+    '.dpro-btn.ghost{background:var(--dt-field)!important;color:var(--dt-ink)!important;border:1px solid var(--dt-field-bd)!important}',
+    '.dpro-row,.dpro-row label,.dpro-switch{color:var(--dt-ink)!important}',
+    '.dpro-dim{color:var(--dt-faint)!important}',
+    '.dpro-sec,.dpro-grid{color:var(--dt-ink)!important}',
+
     /* ---------- 收一下站里固定的紫，日历/天气/AI 按钮统一到中性强调色 ---------- */
     '.dashboard-page .dash-card button[style*="#667eea"],.dashboard-page .dash-card .btn-primary{background:#3b82f6!important}',
 
