@@ -3,7 +3,7 @@
 {{ partial "blog/header.html" . }}
 <div class="dashboard-page is-gated">
   <style>
-  .dashboard-page { padding: 20px 0; }
+  .dashboard-page { width: 100%; padding: 20px 0; }
   .back-home{
     display:inline-flex;align-items:center;gap:6px;
     padding:7px 14px;border-radius:99px;font-size:13px;font-weight:500;
@@ -147,7 +147,7 @@
 
   /* ===== 接入站点壳（blog-v4）：背景、文字、卡片跟随站点的浅/深色变量 ===== */
   body.blog-v4{--card-bg:var(--card)}
-  body.blog-v4 .dashboard-page{max-width:1120px;margin:0 auto;padding:26px 20px 64px}
+  body.blog-v4 .dashboard-page{width:100%;max-width:1120px;margin:0 auto;padding:26px 20px 64px}
   body.blog-v4 .dash-card{border:1px solid var(--line);box-shadow:none}
   body.blog-v4 .dash-search input,body.blog-v4 .dash-search select{border:1px solid var(--line);box-shadow:none}
   body.blog-v4 .dash-modal-box{border:1px solid var(--line)}
