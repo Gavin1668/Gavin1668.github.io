@@ -1,4 +1,5 @@
 name: hotlist
+# 百度热搜每 30 分钟抓一次，写到 static/data/hot.json
 
 on:
   workflow_dispatch:
