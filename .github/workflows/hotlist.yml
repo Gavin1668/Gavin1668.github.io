@@ -1,0 +1,58 @@
+name: hotlist
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+  push:
+    paths:
+      - '.github/workflows/hotlist.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 抓热搜写成 JSON
+        run: |
+          mkdir -p static/data
+          python3 - <<'PY'
+          import json, urllib.request, time
+          url = 'https://top.baidu.com/api/board?platform=wise&tab=realtime'
+          items = []
+          try:
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 Chrome/120'})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  d = json.load(r)
+              cards = d['data']['cards']
+              raw = cards[0]['content'][0]['content']
+              for it in raw:
+                  w = (it.get('word') or '').strip()
+                  u = it.get('url') or ''
+                  if w:
+                      items.append({'w': w, 'u': u})
+                  if len(items) >= 20:
+                      break
+          except Exception as e:
+              print('fetch fail:', e)
+          out = {'t': int(time.time()), 'date': time.strftime('%Y-%m-%d %H:%M'), 'src': '百度热搜', 'items': items}
+          with open('static/data/hot.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False)
+          print('items:', len(items))
+          PY
+
+      - name: 提交（有变化才提交）
+        run: |
+          git config user.name "Gavin1668"
+          git config user.email "99809794+Gavin1668@users.noreply.github.com"
+          git add static/data/hot.json
+          if git diff --cached --quiet; then
+            echo "没有变化"
+          else
+            git commit -m "热榜数据刷新"
+            git push
+          fi
