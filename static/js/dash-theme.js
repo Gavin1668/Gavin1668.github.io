@@ -126,7 +126,8 @@
           var txt = ((a && a.textContent) || it.textContent || '').trim();
           var sp = document.createElement('span');
           sp.className = 'dt-letter';
-          sp.textContent = txt ? txt.charAt(0).toUpperCase() : '·';
+          var m = txt.match(/[\u4e00-\u9fa5a-zA-Z0-9]/);
+          sp.textContent = m ? m[0].toUpperCase() : '·';
           fav.appendChild(sp);
         }
       }
