@@ -1,4 +1,5 @@
 /* 个人工作台 · 云端同步：书签 / 倒计时 / 默认搜索引擎 / 背景与布局偏好
+   + 上档：图标风格与 Dock / 壁纸库 / 笔记 / 待办（V=3）
    只在这个页面有 .dashboard-page 时才干活；没登录就完全退回本机存储，不弹任何东西。
    依赖：/js/auth-config.js（Supabase 地址与 publishable key）、/js/auth.js（登录状态）。
    表结构：supabase/dash_settings.sql —— 一人一行 JSON，RLS 只许本人读写。
@@ -13,7 +14,7 @@
   var KEY = CFG.supabaseAnonKey || '';
   var STORE = 'bfq-auth-session';
   var TABLE = 'dash_settings';
-  var V = 2;
+  var V = 3;
 
   var page = document.querySelector('.dashboard-page');
   if (!page || !BASE || !KEY) return;
@@ -115,6 +116,15 @@
     try { o.cd = JSON.parse(localStorage.getItem('dashCds') || 'null'); } catch (e) {}
     o.se = localStorage.getItem('dashSe') || '';
     try { o.pref = JSON.parse(localStorage.getItem('dashPrefs') || 'null'); } catch (e) {}
+    /* 上档新增：图标风格与 Dock / 壁纸库 / 笔记 / 待办。
+       本机上传的壁纸图（dashWallImg，可能几百 KB）不同步，只同步选中的是哪张。 */
+    try { o.hub = JSON.parse(localStorage.getItem('dashHub') || 'null'); } catch (e) {}
+    try { o.wall = JSON.parse(localStorage.getItem('dashWall') || 'null'); } catch (e) {}
+    try {
+      var nt = localStorage.getItem('dashNotes');
+      if (nt !== null) o.notes = nt;
+    } catch (e) {}
+    try { o.todos = JSON.parse(localStorage.getItem('dashTodos') || 'null'); } catch (e) {}
     return o;
   }
 
@@ -138,8 +148,13 @@
         localStorage.setItem('dashPrefs', JSON.stringify(d.pref));
         try { document.dispatchEvent(new CustomEvent('dashprefschanged')); } catch (e) {}
       }
+      if (d.hub) localStorage.setItem('dashHub', JSON.stringify(d.hub));
+      if (d.wall) localStorage.setItem('dashWall', JSON.stringify(d.wall));
+      if (typeof d.notes === 'string') localStorage.setItem('dashNotes', d.notes);
+      if (d.todos) localStorage.setItem('dashTodos', JSON.stringify(d.todos));
     } catch (e) {}
     repaint();
+    try { document.dispatchEvent(new CustomEvent('dashcloudloaded')); } catch (e) {}
     setTimeout(function () { applying = false; }, 0);
   }
 
@@ -185,11 +200,16 @@
   }
 
   /* ---------- 本地一改就排一次同步 ---------- */
-  function queue() {
+  var SYNC_KEYS = {
+    dashBmGroups: 1, dashCds: 1, dashSe: 1, dashPrefs: 1,
+    dashHub: 1, dashWall: 1, dashNotes: 1, dashTodos: 1
+  };
+
+  function queue(wait) {
     if (!session()) return;
     clearTimeout(timer);
     hint('等待同步…');
-    timer = setTimeout(push, 1200);
+    timer = setTimeout(push, wait || 1200);
   }
 
   function watchWrites() {
@@ -200,9 +220,10 @@
       var patched = function (k, v) {
         orig.call(this, k, v);
         if (applying) return;
-        if (k === 'dashBmGroups' || k === 'dashCds' || k === 'dashSe' || k === 'dashPrefs') {
+        if (SYNC_KEYS[k]) {
           try { orig.call(this, 'dashDirty', '1'); } catch (e) {}
-          queue();
+          /* 笔记是边打边存，给它长一点的静默期，免得每 1.7 秒推一次 */
+          queue(k === 'dashNotes' ? 4000 : 1200);
         }
       };
       patched.__bfqPatched = true;
